@@ -300,16 +300,20 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 @media (max-width: 480px) { .calc-form { grid-template-columns: 1fr; padding: 22px; } .calc-out { padding: 24px 22px; } }
 
 /* about */
-.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.about .wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.about-body { display: grid; gap: 32px; min-width: 0; }
+.portrait { margin: 0; position: relative; aspect-ratio: 4 / 5; border-radius: 28px 6px 28px 6px; overflow: hidden; background: radial-gradient(120% 80% at 70% 15%, color-mix(in srgb, var(--marker) 38%, var(--stage)) 0%, var(--stage) 62%); box-shadow: 0 30px 60px -36px rgba(0,0,0,.6); }
+.portrait::before { content: ""; position: absolute; right: -18%; top: -12%; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.08); }
+.portrait img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 80%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
 .about-intro { display: grid; gap: 16px; }
 .text-link { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: var(--marker); text-underline-offset: 4px; justify-self: start; }
 .creds { list-style: none; margin: 0; padding: 0; display: grid; }
-.creds li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.creds li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--line); }
 .creds li:first-child { border-top: 2px solid var(--ink); }
 .creds b { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
 .creds li:first-child b { color: var(--before); }
 .creds span { color: var(--muted); }
-@media (max-width: 760px) { .about .wrap { grid-template-columns: 1fr; } .creds li { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 760px) { .about .wrap { grid-template-columns: 1fr; gap: 32px; } .portrait { max-width: 360px; } .creds li { grid-template-columns: 1fr; gap: 2px; } }
 
 /* scroll-linked reveal, from a visible resting state */
 @media (prefers-reduced-motion: no-preference) {
@@ -503,18 +507,23 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 
   <section class="block about" id="tentang">
     <div class="wrap">
-      <div class="about-intro">
-        <h2>Halo, saya Kamyl.</h2>
-        <p class="lede">Saya bekerja di bidang kebijakan publik dan hubungan pemerintah di Jakarta. Pekerjaan saya mengubah analisis yang rumit jadi pesan yang meyakinkan.</p>
-        <a class="text-link" href="https://furaihankamyl.github.io/" target="_blank" rel="noopener">Profil lengkap</a>
-      </div>
-      <ul class="creds">
+      <figure class="portrait">
+        <img src="img/kamyl.webp" alt="Foto Kamyl" width="640" height="910" loading="lazy" decoding="async">
+      </figure>
+      <div class="about-body">
+        <div class="about-intro">
+          <h2>Halo, saya Kamyl.</h2>
+          <p class="lede">Saya bekerja di bidang kebijakan publik dan hubungan pemerintah di Jakarta. Pekerjaan saya mengubah analisis yang rumit jadi pesan yang meyakinkan.</p>
+          <a class="text-link" href="https://furaihankamyl.github.io/" target="_blank" rel="noopener">Profil lengkap</a>
+        </div>
+        <ul class="creds">
         <li><b>Perak</b><span>PIMNAS 2024, kategori poster riset</span></li>
         <li><b>Juara 1</b><span>Best Paper dan Best Presentation, Temu Administrator Muda Indonesia 2024</span></li>
         <li><b>6</b><span>karya tulis penelitian yang terbit</span></li>
         <li><b>Toastmasters</b><span>Anggota aktif klub public speaking</span></li>
         <li><b>Cum laude</b><span>Administrasi Publik, Universitas Indonesia</span></li>
-      </ul>
+        </ul>
+      </div>
     </div>
   </section>
 
