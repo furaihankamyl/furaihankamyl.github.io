@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kamyl Presentasi</title>
+<meta name="description" content="Desain slide untuk sidang skripsi, seminar, lomba, konferensi, dan presentasi penelitian. Sampai 15 slide selesai dalam 24 jam.">
+<link rel="canonical" href="https://furaihankamyl.github.io/layanan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kamyl Presentasi">
+<meta property="og:description" content="Desain slide untuk sidang skripsi, seminar, lomba, konferensi, dan presentasi penelitian. Sampai 15 slide selesai dalam 24 jam.">
+<meta property="og:url" content="https://furaihankamyl.github.io/layanan/">
+<meta property="og:image" content="https://furaihankamyl.github.io/layanan/og.jpg">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Cpath d='M20 16h7v13l11-13h9L35 30l13 18h-9l-9-13-3 3v10h-7z' fill='%238fa6ff'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Tinos:wght@400;700&display=swap">
+<style>
+/* Layout: dark "ruang presentasi" hero with a live before/after slide, then one quiet reading column on paper. */
+:root {
+  --paper: #f6f6f4;
+  --surface: #ffffff;
+  --ink: #141414;
+  --muted: #5f5f5f;
+  --line: #e2e2df;
+  --stage: #141414;
+  --stage-ink: #f2f2f2;
+  --stage-muted: #a8a8a8;
+  --marker: #2346d8;
+  --marker-ink: #ffffff;
+  --before: #7a7a7a;
+  --after: #2346d8;
+  --btn: #141414;
+  --btn-ink: #ffffff;
+  --sketch: #a3a3a3;
+  --sketch-hi: #141414;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-old: "Tinos", "Times New Roman", Times, serif;
+  --r-sm: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121212; --surface: #1c1c1c; --ink: #ededed; --muted: #a0a0a0; --line: #2c2c2c;
+    --stage: #0a0a0a; --stage-ink: #f2f2f2; --stage-muted: #a8a8a8;
+    --marker: #8fa6ff; --marker-ink: #0a0a0a;
+    --before: #8a8a8a; --after: #8fa6ff; --btn: #ededed; --btn-ink: #121212;
+    --sketch: #5a5a5a; --sketch-hi: #ededed; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121212; --surface: #1c1c1c; --ink: #ededed; --muted: #a0a0a0; --line: #2c2c2c;
+  --stage: #0a0a0a; --stage-ink: #f2f2f2; --stage-muted: #a8a8a8;
+  --marker: #8fa6ff; --marker-ink: #0a0a0a;
+  --before: #8a8a8a; --after: #8fa6ff; --btn: #ededed; --btn-ink: #121212;
+  --sketch: #5a5a5a; --sketch-hi: #ededed; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--stage); color: var(--stage-ink); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--stage); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
+.brand { font-weight: 800; text-decoration: none; font-size: 1.05rem; margin-right: auto; }
+.brand span { color: #8fa6ff; }
+.nav-links { display: flex; gap: 22px; font-size: 0.95rem; }
+.nav-links a { text-decoration: none; color: var(--stage-muted); }
+.nav-links a:hover { color: var(--stage-ink); }
+@media (max-width: 760px) { .nav-links { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.98rem; text-decoration: none; border: 2px solid var(--btn); background: var(--btn); color: var(--btn-ink); cursor: pointer; font-family: inherit; }
+.btn { transition: transform .2s ease, filter .2s ease; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.uses { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.uses li { padding: 5px 13px; border-radius: 999px; font-size: 0.88rem; color: var(--stage-ink); border: 1px solid color-mix(in srgb, var(--stage-ink) 22%, transparent); background: color-mix(in srgb, var(--stage-ink) 5%, transparent); }
+.btn.small { padding: 8px 14px; font-size: 0.9rem; }
+.btn.marker { background: var(--marker); border-color: var(--marker); color: var(--marker-ink); }
+.btn.line { background: transparent; border-color: color-mix(in srgb, var(--stage-ink) 45%, transparent); color: var(--stage-ink); }
+
+/* hero: the stage */
+.hero { background: var(--stage); color: var(--stage-ink); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 900px; height: 700px; right: -180px; top: -120px; background: radial-gradient(closest-side, rgba(35, 70, 216, 0.22), transparent 70%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; padding-block: 72px 88px; }
+.hero-copy { display: grid; gap: 24px; min-width: 0; }
+.hero .lede { color: var(--stage-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.cred { font-size: 0.92rem; color: var(--stage-muted); }
+.cred b { color: var(--stage-ink); font-weight: 700; }
+.screen { min-width: 0; transform: perspective(1600px) rotateY(-7deg); transform-origin: left center; }
+.screen .compare { box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 120px -20px rgba(35, 70, 216, 0.35); }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-block: 44px 56px; } .screen { transform: none; } }
+
+/* compare */
+.compare { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 100%; border-radius: var(--r-sm); overflow: hidden; background: var(--surface); --pos: 50%; }
+.compare .layer { position: absolute; inset: 0; }
+.compare .after { z-index: 0; }
+.compare .before { z-index: 1; }
+.compare .tag, .compare .handle { z-index: 2; }
+.compare input[type="range"] { z-index: 3; }
+.compare .layer img { width: 100%; height: 100%; object-fit: cover; }
+.compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--marker); pointer-events: none; }
+.compare .handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--marker); box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.compare .handle::before { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; font-weight: 800; color: var(--marker-ink); font-size: 18px; line-height: 1; }
+.compare input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--marker); outline-offset: 4px; }
+.tag { position: absolute; top: 10px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #fff; pointer-events: none; }
+.tag.b { left: 10px; background: var(--before); }
+.tag.a { right: 10px; background: var(--after); color: var(--marker-ink); }
+
+/* hero mock slide */
+.mock { position: absolute; inset: 0; container-type: inline-size; }
+.mock.old { background: #ffffff; color: #1b1b1b; font-family: var(--font-old); padding: max(4.5cqw, 40px) 5cqw 4.5cqw; }
+.mock.old h4 { margin: 0 0 1.6cqw; font-size: 3.6cqw; font-weight: 700; }
+.mock.old p { font-size: 1.62cqw; line-height: 1.32; text-align: justify; margin-bottom: 1.1cqw; }
+.mock.new { font-family: var(--font); padding: 5cqw 5.5cqw; display: grid; grid-template-rows: auto 1fr auto; gap: 3cqw; background: linear-gradient(135deg, #161616, #2a2a2a); color: #fff; }
+.mock.new::after { content: ""; position: absolute; right: -8cqw; bottom: -14cqw; width: 40cqw; height: 40cqw; border-radius: 50%; background: rgba(255,255,255,0.06); }
+.mock.new h4 { margin: 0; font-size: 4.6cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; max-width: 80%; }
+.mock.new ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; align-content: center; position: relative; z-index: 1; }
+.mock.new li { background: rgba(255,255,255,0.1); border-radius: 2.4cqw 0.6cqw 2.4cqw 0.6cqw; padding: 2.4cqw; font-size: 2.05cqw; line-height: 1.3; font-weight: 600; }
+.mock.new li b { display: block; color: #8fa6ff; font-size: 3.4cqw; margin-bottom: 0.8cqw; }
+.mock.new .q { background: #2346d8; color: #ffffff; border-radius: 99cqw; padding: 1.6cqw 3cqw; font-weight: 800; font-size: 2.1cqw; justify-self: start; position: relative; z-index: 1; }
+
+/* sections */
+section.block { padding-block: 88px; }
+section.block + section.block { border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 12px; margin-bottom: 40px; max-width: 46em; }
+
+/* problems with mini slide sketches */
+.problems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
+.problem { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.problem svg { width: 128px; height: 72px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+.problem svg .s { fill: var(--sketch); }
+.problem svg .h { fill: var(--sketch-hi); }
+.problem svg .r { fill: var(--before); }
+.problem svg .k { stroke: var(--sketch); fill: none; stroke-width: 2; stroke-linecap: round; }
+.problem h3 { font-size: 1.08rem; }
+.problem p { color: var(--muted); font-size: 0.97rem; }
+@media (max-width: 860px) { .problems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .problems { grid-template-columns: 1fr; gap: 28px; }
+  .problem { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; }
+  .problem svg { width: 96px; height: 54px; grid-row: span 2; }
+}
+
+.evidence { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.evidence figure { margin: 0; padding: 26px 28px; display: grid; gap: 12px; border-radius: 22px 4px 22px 4px; background: var(--stage); color: var(--stage-ink); }
+.evidence blockquote { margin: 0; font-size: 1.08rem; }
+.evidence mark { background: var(--marker); color: var(--marker-ink); padding: 0 4px; border-radius: 3px; }
+.evidence figcaption { font-size: 0.85rem; color: var(--stage-muted); }
+@media (max-width: 760px) { .evidence { grid-template-columns: 1fr; } }
+
+/* process timeline */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: s; position: relative; }
+.steps::before { content: ""; position: absolute; left: 18px; right: 18px; top: 18px; height: 2px; background: var(--line); }
+.steps li { counter-increment: s; display: grid; gap: 10px; align-content: start; position: relative; min-width: 0; }
+.steps li::before { content: counter(s); width: 38px; height: 38px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; }
+.steps h3 { font-size: 1.02rem; }
+.steps p { color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; gap: 22px; }
+  .steps::before { left: 18px; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; }
+  .steps li { grid-template-columns: 38px 1fr; gap: 2px 16px; }
+  .steps li::before { grid-row: span 2; }
+  .steps h3 { align-self: center; }
+}
+
+/* cases */
+.cases { display: grid; gap: 96px; }
+.case { display: grid; gap: 22px; }
+.case-head { display: grid; gap: 10px; max-width: 52em; }
+.case-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 0.82rem; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.chip.who { border-color: transparent; background: var(--marker); color: var(--marker-ink); font-weight: 700; }
+.case-head h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.case-head p { color: var(--muted); }
+.media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.media.one { grid-template-columns: minmax(0, 820px); }
+.media img { border-radius: var(--r-sm); aspect-ratio: 16/9; object-fit: cover; width: 100%; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -28px rgba(10, 20, 40, 0.55); }
+.media .compare { box-shadow: 0 0 0 1px var(--line), 0 20px 40px -28px rgba(10, 20, 40, 0.55); }
+@media (max-width: 760px) { .media { grid-template-columns: 1fr; } }
+.story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.story div { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.story dt { font-weight: 700; font-size: 0.92rem; }
+.story dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 960px) { .story { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .story { grid-template-columns: 1fr; } }
+
+/* pricing */
+.packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.tnc-link { color: var(--marker); font-weight: 700; text-underline-offset: 4px; justify-self: start; }
+.price-foot a { color: var(--marker); font-weight: 700; text-underline-offset: 4px; }
+footer a { color: var(--marker); font-weight: 700; }
+.pack { background: var(--surface); border: 1px solid var(--line); border-radius: 28px 6px 28px 6px; padding: 30px; display: grid; gap: 14px; align-content: start; }
+.pack.featured { background: var(--stage); color: var(--stage-ink); border-color: var(--stage); position: relative; overflow: hidden; }
+.pack.featured::after { content: ""; position: absolute; width: 260px; height: 260px; right: -90px; bottom: -110px; border-radius: 50%; background: radial-gradient(closest-side, rgba(35, 70, 216, 0.35), transparent); pointer-events: none; }
+.pack.featured .pack-note, .pack.featured li { color: var(--stage-muted); }
+.pack-price { font-size: 2.1rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.pack.featured .pack-price { color: #8fa6ff; }
+.pack-note { color: var(--muted); font-size: 0.92rem; }
+.pack ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.pack li { color: var(--muted); }
+.pack .btn { justify-self: start; margin-top: 6px; position: relative; z-index: 1; }
+.pack.featured .btn { background: var(--marker); border-color: var(--marker); color: var(--marker-ink); }
+@media (max-width: 680px) { .packages { grid-template-columns: 1fr; } }
+.sub-h { margin: 56px 0 14px; font-size: 1.15rem; }
+.price-list { display: grid; border-top: 2px solid var(--ink); }
+.price-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 230px; gap: 8px 32px; padding-block: 20px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.price-row h3 { font-size: 1.1rem; }
+.price-row p { color: var(--muted); font-size: 0.97rem; }
+.price-row .amt { text-align: right; font-variant-numeric: tabular-nums; }
+.price-row .amt b { display: block; font-size: 1.25rem; }
+.price-row .amt small { color: var(--muted); font-size: 0.85rem; }
+.addons .price-row { padding-block: 14px; }
+.addons .price-row .amt { font-weight: 700; }
+@media (max-width: 680px) { .price-row { grid-template-columns: 1fr; } .price-row .amt { text-align: left; } }
+.price-foot { margin-top: 18px; font-size: 0.92rem; color: var(--muted); }
+
+/* terms and faq */
+.terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 0; }
+.terms div { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; min-width: 0; }
+.terms dt { font-weight: 700; }
+.terms dd { margin: 0; color: var(--muted); font-size: 0.97rem; }
+@media (max-width: 720px) { .terms { grid-template-columns: 1fr; } }
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 16px 20px; }
+.faq summary { font-weight: 700; cursor: pointer; }
+.faq details p { margin-top: 10px; color: var(--muted); }
+
+/* contact */
+.contact { background: var(--stage); color: var(--stage-ink); position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; width: 700px; height: 500px; left: -200px; bottom: -260px; background: radial-gradient(closest-side, rgba(35, 70, 216, 0.2), transparent 70%); pointer-events: none; }
+.contact .wrap { position: relative; padding-block: 88px; display: grid; gap: 22px; }
+.contact .wrap > * { min-width: 0; }
+.contact .lede { color: var(--stage-muted); }
+.contact .btn { justify-self: start; }
+.contact-lines { display: flex; flex-wrap: wrap; gap: 14px 32px; font-size: 0.98rem; }
+.contact-lines span { display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; min-width: 0; }
+.contact-lines strong { overflow-wrap: anywhere; }
+.copy { font: inherit; font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--stage-ink) 40%, transparent); background: transparent; color: inherit; cursor: pointer; }
+footer { padding-block: 28px; font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- flow and opacity layer ---------- */
+main { position: relative; overflow-x: clip; }
+section.block + section.block { border-top: 0; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
+.hero .wrap { padding-block: 72px 150px; }
+.ghost { position: absolute; left: -2vw; bottom: 40px; font-weight: 800; font-size: clamp(9rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--stage-ink) 9%, transparent); pointer-events: none; white-space: nowrap; }
+.orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(2px); z-index: 0; }
+.orb.o1 { width: 420px; height: 420px; right: -160px; top: 760px; background: radial-gradient(closest-side, color-mix(in srgb, var(--marker) 22%, transparent), transparent); }
+.orb.o2 { width: 520px; height: 520px; left: -260px; top: 1900px; background: radial-gradient(closest-side, color-mix(in srgb, var(--after) 14%, transparent), transparent); }
+.orb.o3 { width: 460px; height: 460px; right: -220px; top: 3800px; background: radial-gradient(closest-side, color-mix(in srgb, var(--marker) 18%, transparent), transparent); }
+section.block { position: relative; z-index: 1; }
+section.band { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--stage) 6%, var(--paper)) 120px, color-mix(in srgb, var(--stage) 6%, var(--paper)) calc(100% - 120px), transparent); }
+.steps li::before { background: var(--paper); }
+.problem svg { background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface) 70%, var(--line))); transition: transform .3s ease; }
+.problem:hover svg { transform: translateY(-3px) rotate(-1.5deg); }
+.media img, .media .compare { transition: transform .35s ease, box-shadow .35s ease; }
+.media img:hover { transform: translateY(-4px); }
+.contact { background: linear-gradient(to bottom, var(--paper), var(--stage) 180px); }
+.contact .wrap { padding-block: 200px 96px; }
+.contact::before { bottom: -200px; }
+
+/* mid CTA */
+.mid-cta { margin-top: 72px; padding: 28px 32px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.mid-cta p { font-weight: 700; font-size: 1.15rem; }
+
+/* calculator */
+.calc { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--surface); scroll-margin-top: 90px; }
+.calc-form { padding: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; align-content: start; }
+.calc-form h3 { grid-column: 1 / -1; }
+.calc-form label:last-child { grid-column: 1 / -1; }
+.calc-form label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.calc-form select, .calc-form input { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
+.calc-form select:focus-visible, .calc-form input:focus-visible { outline: 3px solid var(--marker); outline-offset: 1px; }
+.calc-out { padding: 30px; background: var(--stage); color: var(--stage-ink); display: grid; gap: 8px; align-content: center; }
+.calc-label { color: var(--stage-muted); font-size: 0.9rem; }
+.calc-total { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #8fa6ff; line-height: 1.1; }
+.calc-break, .calc-note { color: var(--stage-muted); font-size: 0.92rem; }
+.calc-note:empty { display: none; }
+.calc-out .btn { justify-self: start; margin-top: 10px; }
+.calc-fine { color: var(--stage-muted); font-size: 0.82rem; }
+@media (max-width: 820px) { .calc { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .calc-form { grid-template-columns: 1fr; padding: 22px; } .calc-out { padding: 24px 22px; } }
+
+/* about */
+.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.about-intro { display: grid; gap: 16px; }
+.text-link { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: var(--marker); text-underline-offset: 4px; justify-self: start; }
+.creds { list-style: none; margin: 0; padding: 0; display: grid; }
+.creds li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.creds li:first-child { border-top: 2px solid var(--ink); }
+.creds b { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+.creds li:first-child b { color: var(--before); }
+.creds span { color: var(--muted); }
+@media (max-width: 760px) { .about .wrap { grid-template-columns: 1fr; } .creds li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* scroll-linked reveal, from a visible resting state */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .problem, .evidence figure, .steps li, .case, .pack, .creds li {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes rise { from { opacity: 0.45; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  }
+}
+
+/* arcs instead of grey fades between dark and light bands */
+.hero::after { display: none; }
+.hero { border-radius: 0 0 50% 50% / 0 0 72px 72px; }
+.hero .wrap { padding-block: 72px 112px; }
+.contact { background: var(--stage); border-radius: 50% 50% 0 0 / 72px 72px 0 0; margin-top: 24px; }
+.contact .wrap { padding-block: 120px 96px; }
+.creds li:first-child b { color: inherit; }
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kamyl <span>Presentasi</span></a>
+    <nav class="nav-links" aria-label="Navigasi">
+      <a href="#karya">Karya</a>
+      <a href="#harga">Harga</a>
+      <a href="#tanya">FAQ</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <a class="btn small marker js-wa" href="#kontak">Chat WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="ghost" aria-hidden="true">BAB I</div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Slide kamu bukan tempat menyalin Bab 1.</h1>
+        <p class="lede">Materi rumit jadi slide yang jelas dan enak ditonton.</p>
+        <ul class="uses" aria-label="Cocok untuk">
+          <li>Sidang skripsi</li><li>Seminar proposal</li><li>Lomba dan PKM</li><li>Konferensi</li><li>Presentasi penelitian</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn marker js-wa" href="#kontak">Ceritakan presentasimu</a>
+          <a class="btn line" href="#karya">Lihat contoh karya</a>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="compare" id="hero-compare">
+          <div class="layer after">
+            <div class="mock new" aria-hidden="true">
+              <h4>Sampah plastik kantin kampus belum tertangani</h4>
+              <ul>
+                <li><b>Tercampur</b>Sampah plastik dan organik dibuang ke tempat yang sama</li>
+                <li><b>Mangkrak</b>Bank sampah kampus belum berjalan rutin</li>
+                <li><b>Tanpa data</b>Belum ada catatan sampah per fakultas</li>
+              </ul>
+              <span class="q">Bagaimana sistem pilah sampah bisa berjalan di kantin?</span>
+            </div>
+          </div>
+          <div class="layer before">
+            <div class="mock old" aria-hidden="true">
+              <h4>BAB I. Latar Belakang</h4>
+              <p>Permasalahan sampah plastik merupakan salah satu permasalahan lingkungan yang hingga saat ini masih menjadi perhatian berbagai pihak, termasuk di lingkungan perguruan tinggi. Kantin kampus sebagai pusat aktivitas makan dan minum mahasiswa menghasilkan sampah plastik dalam jumlah yang tidak sedikit setiap harinya, yang sebagian besar berasal dari kemasan makanan dan minuman sekali pakai.</p>
+              <p>Berdasarkan hasil observasi awal yang dilakukan oleh peneliti, sampah plastik dan sampah organik di kantin kampus masih dibuang ke dalam tempat sampah yang sama tanpa adanya proses pemilahan terlebih dahulu. Di sisi lain, program bank sampah yang pernah diinisiasi oleh pihak kampus belum berjalan secara rutin dan berkelanjutan karena berbagai kendala yang dihadapi, baik dari sisi pengelola maupun partisipasi mahasiswa.</p>
+              <p>Selain itu, hingga saat ini belum terdapat data yang memadai mengenai jumlah timbulan sampah plastik pada masing-masing fakultas, sehingga perencanaan pengelolaan sampah belum dapat dilakukan secara tepat sasaran. Oleh karena itu, penelitian ini bertujuan untuk merumuskan sistem pemilahan sampah yang dapat berjalan secara efektif di kantin kampus.</p>
+            </div>
+          </div>
+          <span class="tag b">Sebelum</span>
+          <span class="tag a">Sesudah</span>
+          <div class="handle"></div>
+          <input type="range" id="hero-range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan slide sebelum dan sesudah">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="masalah">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Masalah ini mungkin ada di presentasimu</h2>
+      </div>
+      <div class="problems">
+        <div class="problem">
+          <svg viewBox="0 0 128 72" aria-hidden="true"><rect class="h" x="10" y="8" width="54" height="6" rx="2"/><rect class="s" x="10" y="20" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="26" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="32" width="104" height="3" rx="1.5"/><rect class="s" x="10" y="38" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="44" width="100" height="3" rx="1.5"/><rect class="s" x="10" y="50" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="56" width="70" height="3" rx="1.5"/></svg>
+          <h3>Paragraf dipindah utuh ke slide</h3>
+          <p>Penonton sibuk membaca dan berhenti mendengarkan.</p>
+        </div>
+        <div class="problem">
+          <svg viewBox="0 0 128 72" aria-hidden="true"><rect class="h" x="10" y="8" width="34" height="4" rx="2"/><g class="s"><rect x="10" y="17" width="108" height="1.4"/><rect x="10" y="21" width="108" height="1.4"/><rect x="10" y="25" width="104" height="1.4"/><rect x="10" y="29" width="108" height="1.4"/><rect x="10" y="33" width="98" height="1.4"/><rect x="10" y="37" width="108" height="1.4"/><rect x="10" y="41" width="108" height="1.4"/><rect x="10" y="45" width="102" height="1.4"/><rect x="10" y="49" width="108" height="1.4"/><rect x="10" y="53" width="108" height="1.4"/><rect x="10" y="57" width="90" height="1.4"/><rect x="10" y="61" width="60" height="1.4"/></g></svg>
+          <h3>Huruf terlalu kecil</h3>
+          <p>Supaya semua muat, huruf dikecilkan sampai tidak terbaca dari kursi belakang.</p>
+        </div>
+        <div class="problem">
+          <svg viewBox="0 0 128 72" aria-hidden="true"><defs><filter id="blur1"><feGaussianBlur stdDeviation="1.8"/></filter></defs><g filter="url(#blur1)"><rect class="s" x="22" y="40" width="12" height="20"/><rect class="s" x="40" y="28" width="12" height="32"/><rect class="h" x="58" y="18" width="12" height="42"/><rect class="s" x="76" y="34" width="12" height="26"/><rect class="s" x="94" y="24" width="12" height="36"/><rect class="s" x="16" y="60" width="96" height="1.5"/></g><rect class="s" x="16" y="8" width="40" height="3" rx="1.5" filter="url(#blur1)"/></svg>
+          <h3>Grafik hasil tangkapan layar</h3>
+          <p>Angkanya buram dan tidak terbaca di proyektor.</p>
+        </div>
+        <div class="problem">
+          <svg viewBox="0 0 128 72" aria-hidden="true"><rect class="s" x="10" y="10" width="30" height="20" rx="3" opacity="0.5"/><rect class="s" x="50" y="40" width="30" height="20" rx="3" opacity="0.5"/><rect class="s" x="88" y="12" width="30" height="20" rx="3" opacity="0.5"/><rect class="s" x="14" y="44" width="24" height="14" rx="3" opacity="0.5"/><text class="r" x="64" y="32" font-size="22" font-weight="800" text-anchor="middle" font-family="sans-serif">?</text></svg>
+          <h3>Tidak ada alur cerita</h3>
+          <p>Penonton tidak tahu masalah apa yang sedang dijawab.</p>
+        </div>
+      </div>
+      <div class="evidence">
+        <figure>
+          <blockquote>Dalam survei terhadap 682 penonton presentasi, <mark>72%</mark> memilih pembicara yang membaca slide sebagai salah satu dari tiga hal paling mengganggu. Sebanyak 48,4% memilih kalimat penuh di slide.</blockquote>
+          <figcaption>Dave Paradi, <a href="https://pptideas.blogspot.com/2013/10/insights-from-audiences-results-of-2013.html" target="_blank" rel="noopener">Annoying PowerPoint Survey 2013</a></figcaption>
+        </figure>
+        <figure>
+          <blockquote>Teks di slide yang sama persis dengan ucapan pembicara <mark>menurunkan pemahaman terapan</mark> penonton. Anehnya, penonton justru merasa lebih paham.</blockquote>
+          <figcaption>Fenesi dan Kim (2014), <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00710/full" target="_blank" rel="noopener">Frontiers in Psychology</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="cara-kerja">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cara kerja</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Brief</h3><p>Kirim materi, tenggat, durasi, dan siapa penontonnya.</p></li>
+        <li><h3>Storyboard</h3><p>Saya susun urutan slide. Kamu setujui sebelum desain dimulai.</p></li>
+        <li><h3>Desain</h3><p>Slide didesain. Animasi ditambahkan jika dipesan.</p></li>
+        <li><h3>Revisi dan kirim</h3><p>Tiga putaran revisi. File dikirim dalam PowerPoint atau Google Slides.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="karya">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Contoh karya</h2>
+      </div>
+      <div class="cases" id="cases"></div>
+      <div class="mid-cta">
+        <p>Mau slide-mu dikerjakan seperti ini?</p>
+        <a class="btn" href="#hitung">Hitung perkiraan biaya</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="harga">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Harga</h2>
+        <p class="lede">Harga desain dihitung per slide isi. Cover dan penutup tidak dihitung.</p>
+      </div>
+      <div class="packages" id="packages"></div>
+      <div class="calc" id="hitung">
+        <div class="calc-form">
+          <h3>Hitung perkiraan biaya</h3>
+          <label>Layanan<select id="c-svc"></select></label>
+          <label>Jumlah slide isi<input id="c-n" type="number" inputmode="numeric" min="1" max="200" value="15"></label>
+          <label>Animasi<select id="c-anim"><option value="0">Tanpa animasi</option><option value="5000">Animasi dasar</option><option value="20000">Animasi signature</option></select></label>
+          <label>Jenis presentasi<select id="c-type"><option>Sidang skripsi</option><option>Seminar proposal</option><option>Lomba atau PKM</option><option>Konferensi</option><option>Presentasi penelitian</option><option>Lainnya</option></select></label>
+          <label>Tenggat<input id="c-due" type="date"></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="calc-label">Perkiraan biaya</p>
+          <p class="calc-total" id="c-total">Rp0</p>
+          <p class="calc-break" id="c-break"></p>
+          <p class="calc-note" id="c-note"></p>
+          <a class="btn marker" id="c-wa" href="#kontak">Kirim brief lewat WhatsApp</a>
+          <p class="calc-fine">Harga final dikonfirmasi lewat chat.</p>
+        </div>
+      </div>
+      <h3 class="sub-h">Harga satuan</h3>
+      <div class="price-list" id="services"></div>
+      <h3 class="sub-h">Tambahan</h3>
+      <div class="price-list addons" id="addons"></div>
+      <p class="price-foot">Lebih dari 30 slide atau tenggat khusus? Tanyakan lewat chat untuk penawaran. <a href="syarat.html">Syarat dan Ketentuan berlaku.</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="tanya">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pertanyaan yang sering muncul</h2>
+      </div>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="block about" id="tentang">
+    <div class="wrap">
+      <div class="about-intro">
+        <h2>Halo, saya Kamyl.</h2>
+        <p class="lede">Saya bekerja di bidang kebijakan publik dan hubungan pemerintah di Jakarta. Pekerjaan saya mengubah analisis yang rumit jadi pesan yang meyakinkan.</p>
+        <a class="text-link" href="https://furaihankamyl.github.io/" target="_blank" rel="noopener">Profil lengkap</a>
+      </div>
+      <ul class="creds">
+        <li><b>Perak</b><span>PIMNAS 2024, kategori poster riset</span></li>
+        <li><b>Juara 1</b><span>Best Paper dan Best Presentation, Temu Administrator Muda Indonesia 2024</span></li>
+        <li><b>6</b><span>karya tulis penelitian yang terbit</span></li>
+        <li><b>Toastmasters</b><span>Anggota aktif klub public speaking</span></li>
+        <li><b>Cum laude</b><span>Administrasi Publik, Universitas Indonesia</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <h2>Ceritakan presentasimu</h2>
+      <p class="lede">Kirim jenis presentasi, jumlah slide, dan tenggat. Saya balas dengan harga dan jadwal. Chat dibalas setiap hari pukul 09.00 sampai 22.00 WIB.</p>
+      <a class="btn marker js-wa" href="#kontak">Chat via WhatsApp</a>
+      <div class="contact-lines">
+        <span>WhatsApp <strong id="wa-num"></strong> <button class="copy" type="button" data-copy="wa">Salin</button></span>
+        <span>Email <strong id="mail"></strong> <button class="copy" type="button" data-copy="mail">Salin</button></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Jakarta, 2026. <a href="syarat.html">Syarat dan Ketentuan</a></div>
+</footer>
+
+<script>
+/* Isi situs yang paling sering diubah. Ubah teks di sini, tidak perlu menyentuh index.html. */
+window.SITE = {
+  whatsapp: "6285159691922",
+  whatsappLabel: "0851 5969 1922",
+  email: "furaihankamyl.arnazaye@gmail.com",
+  waMessage:
+    "Halo Kamyl, saya mau tanya jasa presentasi.\n" +
+    "Jenis presentasi: \n" +
+    "Perkiraan jumlah slide: \n" +
+    "Tenggat: \n" +
+    "Butuh animasi: ya atau tidak",
+
+  cases: [
+    {
+      id: "pkm-re",
+      title: "Presentasi final PKM-RE, PIMNAS 39",
+      client: "Tim mahasiswa",
+      problem:
+        "Setiap slide berdiri sendiri. Proses kimia dan cara kerja reaktor sulit dibayangkan dari teks dan ikon kecil.",
+      change:
+        "Persamaan reaksi diberi ilustrasi alatnya. Foto stok diganti foto reaktor asli. Satu palet hijau dipakai di seluruh deck. Perpindahan antarbagian memakai animasi Morph.",
+      compare: [
+        { before: "img/re-1-before.jpg", after: "img/re-1-after.jpg", alt: "Slide desulfurisasi" },
+        { before: "img/re-2-before.jpg", after: "img/re-2-after.jpg", alt: "Slide skema reaktor" }
+      ]
+    },
+    {
+      id: "pkm-gft",
+      title: "Presentasi PKM-GFT, PIMNAS 38",
+      client: "Karya sendiri",
+      problem:
+        "Gagasan kawasan energi berbasis pembangkit nuklir, dengan data teknis dan rencana sampai 2050.",
+      change:
+        "Data diringkas jadi satu angka besar dan tiga kartu angka di atas peta Indonesia. Rencana jangka panjang digambar sebagai lintasan tiga tahap.",
+      gallery: [
+        { src: "img/gft-1.jpg", alt: "Slide peta potensi energi" },
+        { src: "img/gft-2.jpg", alt: "Slide langkah strategis bertahap" }
+      ]
+    },
+    {
+      id: "sidang",
+      title: "Sidang skripsi",
+      client: "Karya sendiri",
+      problem:
+        "Hasil analisis jaringan berupa graf berisi ratusan titik dan tabel parameter yang padat.",
+      change:
+        "Lokasi lama dan lokasi baru ditampilkan berdampingan, masing-masing dengan dua angka kunci. Sejarah lembaga diringkas jadi timeline tiga periode.",
+      gallery: [
+        { src: "img/sidang-1.jpg", alt: "Slide timeline relokasi" },
+        { src: "img/sidang-2.jpg", alt: "Slide perbandingan graf jaringan" }
+      ]
+    }
+  ],
+
+  services: [
+    {
+      name: "Rework Visual",
+      desc: "Isi dan urutan slide dari kamu tetap. Saya desain ulang tampilannya.",
+      price: "Rp15.000",
+      rate: 15000, min: 10,
+      unit: "per slide, minimal 10 slide"
+    },
+    {
+      name: "Simplify and Design",
+      desc: "Dari dokumen, laporan, atau slide padat teks. Saya sederhanakan isinya jadi alur slide, lalu saya desain.",
+      price: "Rp25.000",
+      rate: 25000, min: 10,
+      unit: "per slide, minimal 10 slide"
+    }
+  ],
+
+  addons: [
+    { name: "Animasi dasar", desc: "Transisi dan animasi masuk yang rapi", price: "Tambah Rp5.000 per slide" },
+    { name: "Animasi signature", desc: "Morph, zoom, dan gerak custom", price: "Tambah Rp20.000 per slide" },
+    { name: "Revisi tambahan", desc: "Di luar tiga putaran yang sudah termasuk", price: "Rp50.000 per putaran" }
+  ],
+
+  packages: [
+    {
+      name: "Paket Sidang dan Seminar",
+      price: "Rp400.000",
+      items: [
+        "Sampai 15 slide isi",
+        "Simplify and Design",
+        "Animasi dasar",
+        "Selesai dalam 24 jam"
+      ]
+    },
+    {
+      name: "Paket Lomba dan Konferensi",
+      note: "PKM, PIMNAS, lomba karya tulis, dan konferensi",
+      price: "Rp850.000",
+      featured: true,
+      items: [
+        "Sampai 20 slide isi",
+        "Simplify and Design",
+        "Animasi signature"
+      ]
+    }
+  ],
+
+  faq: [
+    ["Kapan pengerjaan dimulai?", "Setelah DP masuk. DP tidak dapat dikembalikan karena pengerjaan langsung dimulai."],
+    ["Apakah kamu menulis isi presentasi?", "Tidak. Saya hanya mengerjakan desain dan meringkas kalimat menjadi poin slide tanpa mengubah substansi. Isi, data, dan argumen tetap dari kamu."],
+    ["Bisa dikerjakan di Google Slides atau Canva?", "Google Slides bisa. Canva belum saya terima karena animasi dan kontrol tata letaknya terbatas."],
+    ["Bagaimana kalau materinya belum final?", "Kirim versi terakhir yang ada. Storyboard bisa mulai dari bab yang sudah final, sisanya menyusul dalam lingkup brief."],
+    ["Apakah dapat file yang bisa diedit?", "Ya. Semua teks, warna, dan bentuk bisa diedit."]
+  ]
+};
+
+</script>
+<script>
+(function () {
+  var S = window.SITE;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  // WhatsApp links
+  var wa = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(S.waMessage);
+  document.querySelectorAll(".js-wa").forEach(function (a) {
+    a.href = wa; a.target = "_blank"; a.rel = "noopener";
+  });
+  $("#wa-num").textContent = S.whatsappLabel;
+  $("#mail").textContent = S.email;
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.dataset.copy === "wa" ? S.whatsappLabel.replace(/\s/g, "") : S.email;
+      var done = function () { b.textContent = "Tersalin"; setTimeout(function () { b.textContent = "Salin"; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done, function () { selectText(b.previousElementSibling); });
+      } else { selectText(b.previousElementSibling); }
+    });
+  });
+  function selectText(node) {
+    var r = document.createRange(); r.selectNodeContents(node);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  // Compare slider
+  function bindCompare(box) {
+    var input = box.querySelector("input");
+    var set = function () { box.style.setProperty("--pos", input.value + "%"); };
+    input.addEventListener("input", set);
+    set();
+    return input;
+  }
+  function compareHTML(c) {
+    return '<div class="compare">' +
+      '<div class="layer after"><img loading="lazy" decoding="async" src="' + c.after + '" alt="' + esc(c.alt) + ', sesudah"></div>' +
+      '<div class="layer before"><img loading="lazy" decoding="async" src="' + c.before + '" alt="' + esc(c.alt) + ', sebelum"></div>' +
+      '<span class="tag b">Sebelum</span><span class="tag a">Sesudah</span><div class="handle"></div>' +
+      '<input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan ' + esc(c.alt) + '">' +
+      "</div>";
+  }
+
+  // Cases
+  var casesBox = $("#cases");
+  S.cases.filter(function (c) { return !c.hidden; }).forEach(function (c) {
+    var art = el("article", "case");
+    art.id = c.id;
+    var head = el("div", "case-head");
+    var meta = el("div", "case-meta");
+    meta.appendChild(el("span", "chip who", esc(c.client)));
+    head.appendChild(meta);
+    head.appendChild(el("h3", null, esc(c.title)));
+    art.appendChild(head);
+
+    var media;
+    if (c.compare) {
+      media = el("div", "media" + (c.compare.length === 1 ? " one" : ""));
+      c.compare.forEach(function (cp) { media.insertAdjacentHTML("beforeend", compareHTML(cp)); });
+    } else {
+      media = el("div", "media");
+      c.gallery.forEach(function (g) { media.insertAdjacentHTML("beforeend", '<img loading="lazy" decoding="async" src="' + g.src + '" alt="' + esc(g.alt) + '">'); });
+    }
+    art.appendChild(media);
+    media.querySelectorAll(".compare").forEach(bindCompare);
+
+    var dl = el("dl", "story");
+    [["Masalah", c.problem], ["Yang saya ubah", c.change]]
+      .forEach(function (r) {
+        var d = el("div", r[2] ? "wide" : null);
+        d.appendChild(el("dt", null, r[0]));
+        d.appendChild(el("dd", null, esc(r[1])));
+        dl.appendChild(d);
+      });
+    art.appendChild(dl);
+    casesBox.appendChild(art);
+  });
+
+  // Pricing
+  function row(name, desc, priceHTML) {
+    var r = el("div", "price-row");
+    r.appendChild(el("h3", null, esc(name)));
+    r.appendChild(el("p", null, esc(desc)));
+    r.appendChild(el("div", "amt", priceHTML));
+    return r;
+  }
+  S.services.forEach(function (s) {
+    $("#services").appendChild(row(s.name, s.desc, "<b>" + esc(s.price) + "</b><small>" + esc(s.unit) + "</small>"));
+  });
+  S.addons.forEach(function (a) {
+    $("#addons").appendChild(row(a.name, a.desc, esc(a.price)));
+  });
+  S.packages.forEach(function (p) {
+    var d = el("div", "pack" + (p.featured ? " featured" : ""));
+    d.appendChild(el("h3", null, esc(p.name)));
+    if (p.note) d.appendChild(el("p", "pack-note", esc(p.note)));
+    d.appendChild(el("div", "pack-price", esc(p.price)));
+    var ul = el("ul");
+    p.items.forEach(function (i) { ul.appendChild(el("li", null, esc(i))); });
+    d.appendChild(ul);
+    var b = el("a", "btn small", "Pesan paket ini");
+    b.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Halo Kamyl, saya tertarik dengan " + p.name + ".\nTenggat: \nPerkiraan jumlah slide: ");
+    b.target = "_blank"; b.rel = "noopener";
+    d.appendChild(b);
+    $("#packages").appendChild(d);
+  });
+
+  // Terms and FAQ
+  S.faq.forEach(function (f) {
+    var d = el("details");
+    d.appendChild(el("summary", null, esc(f[0])));
+    d.appendChild(el("p", null, esc(f[1])));
+    $("#faq").appendChild(d);
+  });
+
+  // Calculator
+  var svc = $("#c-svc"), nIn = $("#c-n"), anim = $("#c-anim"), typ = $("#c-type"), due = $("#c-due");
+  var priced = S.services.filter(function (x) { return x.rate; });
+  priced.forEach(function (x, i) { var o = document.createElement("option"); o.value = i; o.textContent = x.name; svc.appendChild(o); });
+  var rp = function (v) { return "Rp" + Math.round(v).toLocaleString("id-ID"); };
+  var store = { get: function () { try { return JSON.parse(localStorage.getItem("calc") || "{}"); } catch (e) { return {}; } },
+                set: function (v) { try { localStorage.setItem("calc", JSON.stringify(v)); } catch (e) {} } };
+  var saved = store.get();
+  if (saved.svc != null && priced[saved.svc]) svc.value = saved.svc;
+  if (saved.n) nIn.value = saved.n;
+  if (saved.anim != null) anim.value = saved.anim;
+  if (saved.typ) typ.value = saved.typ;
+  function calc() {
+    var x = priced[+svc.value] || priced[0];
+    var n = Math.max(1, Math.min(200, parseInt(nIn.value, 10) || 0));
+    var billed = Math.max(n, x.min);
+    var a = +anim.value;
+    var total = billed * (x.rate + a);
+    $("#c-total").textContent = (x.from ? "Mulai " : "") + rp(total);
+    $("#c-break").textContent = billed + " slide x " + rp(x.rate + a) + " per slide";
+    var notes = [];
+    if (n < x.min) notes.push("Minimal " + x.min + " slide untuk layanan ini.");
+    if (n > 15 || a === 20000) notes.push("Tenggat disepakati lewat chat, di luar janji 24 jam.");
+    $("#c-note").textContent = notes.join(" ");
+    var animName = anim.options[anim.selectedIndex].text;
+    var msg = "Halo Kamyl, saya mau pesan desain presentasi.\n" +
+      "Jenis presentasi: " + typ.value + "\n" +
+      "Layanan: " + x.name + "\n" +
+      "Jumlah slide isi: " + n + "\n" +
+      "Animasi: " + animName + "\n" +
+      "Tenggat: " + (due.value || "belum ditentukan") + "\n" +
+      "Perkiraan dari situs: " + (x.from ? "mulai " : "") + rp(total);
+    var b = $("#c-wa");
+    b.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(msg);
+    b.target = "_blank"; b.rel = "noopener";
+    store.set({ svc: svc.value, n: nIn.value, anim: anim.value, typ: typ.value });
+  }
+  [svc, nIn, anim, typ, due].forEach(function (e) { e.addEventListener("input", calc); e.addEventListener("change", calc); });
+  calc();
+
+  // Hero slider with one sweep on load
+  var hero = $("#hero-compare");
+  var hin = bindCompare(hero);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    var t0 = null, dur = 1800;
+    var touched = false;
+    hin.addEventListener("input", function () { touched = true; });
+    var step = function (ts) {
+      if (touched) return;
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      var v = 50 + 32 * Math.sin(k * Math.PI);
+      hin.value = v.toFixed(1);
+      hero.style.setProperty("--pos", v + "%");
+      if (k < 1) requestAnimationFrame(step);
+    };
+    setTimeout(function () { requestAnimationFrame(step); }, 600);
+  }
+})();
+
+</script>
+
+</body></html>
