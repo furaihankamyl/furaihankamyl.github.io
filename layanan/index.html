@@ -387,6 +387,15 @@ section.block { padding-block: clamp(44px, 5vw, 60px); }
 .hero .wrap { padding-block: 72px 96px; }
 .contact .wrap { padding-block: clamp(72px, 8vw, 96px) 72px; }
 @media (max-width: 900px) { .hero .wrap { padding-block: 40px 64px; } }
+/* about: compact card, smaller photo, experience as pills */
+.about .wrap { grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: center; }
+.portrait { max-width: 280px; width: 100%; }
+.about-body { gap: 20px; }
+.about-intro { gap: 10px; }
+.exp-label { font-weight: 800; font-size: 0.78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -8px; }
+.exp { display: flex; flex-wrap: wrap; gap: 10px; }
+.exp li { padding: 9px 16px; border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 600; font-size: 0.95rem; }
+@media (max-width: 760px) { .about .wrap { grid-template-columns: 1fr; gap: 28px; } .portrait { max-width: 240px; } .exp { display: flex; } }
 </style>
 </head>
 <body>
@@ -583,6 +592,7 @@ section.block { padding-block: clamp(44px, 5vw, 60px); }
           <h2>Halo, saya Kamyl.</h2>
           <p class="lede">Saya membuat materi rumit mudah dipahami orang sibuk.</p>
         </div>
+        <p class="exp-label">Pengalaman</p>
         <ul class="exp">
           <li>Paparan untuk DPR dan kementerian</li>
           <li>Deck untuk pimpinan perusahaan</li>
