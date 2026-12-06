@@ -142,29 +142,6 @@ section.block { padding-block: 88px; }
 section.block + section.block { border-top: 1px solid var(--line); }
 .sec-head { display: grid; gap: 12px; margin-bottom: 40px; max-width: 46em; }
 
-/* problems with mini slide sketches */
-.problems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
-.problem { display: grid; gap: 10px; align-content: start; min-width: 0; }
-.problem svg { width: 128px; height: 72px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
-.problem svg .s { fill: var(--sketch); }
-.problem svg .h { fill: var(--sketch-hi); }
-.problem svg .r { fill: var(--before); }
-.problem svg .k { stroke: var(--sketch); fill: none; stroke-width: 2; stroke-linecap: round; }
-.problem h3 { font-size: 1.08rem; }
-.problem p { color: var(--muted); font-size: 0.97rem; }
-@media (max-width: 860px) { .problems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) {
-  .problems { grid-template-columns: 1fr; gap: 28px; }
-  .problem { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; }
-  .problem svg { width: 96px; height: 54px; grid-row: span 2; }
-}
-
-.evidence { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.evidence figure { margin: 0; padding: 26px 28px; display: grid; gap: 12px; border-radius: 22px 4px 22px 4px; background: var(--stage); color: var(--stage-ink); }
-.evidence blockquote { margin: 0; font-size: 1.08rem; }
-.evidence mark { background: var(--marker); color: var(--marker-ink); padding: 0 4px; border-radius: 3px; }
-.evidence figcaption { font-size: 0.85rem; color: var(--stage-muted); }
-@media (max-width: 760px) { .evidence { grid-template-columns: 1fr; } }
 
 /* process timeline */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: s; position: relative; }
@@ -269,8 +246,6 @@ section.block + section.block { border-top: 0; }
 section.block { position: relative; z-index: 1; }
 section.band { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--stage) 6%, var(--paper)) 120px, color-mix(in srgb, var(--stage) 6%, var(--paper)) calc(100% - 120px), transparent); }
 .steps li::before { background: var(--paper); }
-.problem svg { background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface) 70%, var(--line))); transition: transform .3s ease; }
-.problem:hover svg { transform: translateY(-3px) rotate(-1.5deg); }
 .media img, .media .compare { transition: transform .35s ease, box-shadow .35s ease; }
 .media img:hover { transform: translateY(-4px); }
 .contact { background: linear-gradient(to bottom, var(--paper), var(--stage) 180px); }
@@ -278,7 +253,7 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 .contact::before { bottom: -200px; }
 
 /* mid CTA */
-.mid-cta { margin-top: 72px; padding: 28px 32px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.mid-cta { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .mid-cta p { font-weight: 700; font-size: 1.15rem; }
 
 /* calculator */
@@ -322,7 +297,7 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 /* scroll-linked reveal, from a visible resting state */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .problem, .evidence figure, .steps li, .case, .pack, .creds li {
+    .v, .pairs li, .steps li, .case, .pack, .creds li {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
@@ -339,6 +314,61 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 .contact .wrap { padding-block: 120px 96px; }
 .creds li:first-child b { color: inherit; }
 
+/* hero highlight */
+.hero h1 .hl { background: var(--marker); color: var(--marker-ink); padding: 0 .18em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.contact-hours { color: var(--stage-muted); font-size: 0.92rem; }
+
+/* kesan: bad vs good slide */
+:root { --pen: #d3362b; }
+.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.v { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.v figcaption { font-weight: 800; font-size: 0.82rem; letter-spacing: .08em; text-transform: uppercase; }
+.v.bad figcaption { color: var(--pen); }
+.v.good figcaption { color: var(--marker); }
+.v-slide { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); container-type: inline-size; }
+.vm { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; }
+.vm.old { background: #fff; color: #1b1b1b; font-family: var(--font-old); padding: 4.5cqw 5cqw; gap: 2cqw; }
+.vm.old h4 { margin: 0; font-size: 4cqw; }
+.vm.old .vm-body { display: grid; grid-template-columns: 1fr 30%; gap: 3cqw; min-height: 0; }
+.vm.old p { font-size: 2cqw; line-height: 1.3; text-align: justify; margin: 0 0 1.2cqw; }
+.vm.old p.tiny { font-size: 1.35cqw; }
+.vm-chart { position: relative; display: flex; align-items: flex-end; gap: 1.4cqw; padding: 2cqw 2cqw 6cqw; border: 1px solid #ccc; align-self: start; height: 70%; }
+.vm-chart i { flex: 1; background: #8d8d8d; }
+.vm-chart span { position: absolute; left: 0; right: 0; bottom: 1.2cqw; text-align: center; font-size: 1.3cqw; }
+.vm.old .vm-chart { filter: blur(0.35cqw); }
+.vm.new { font-family: var(--font); background: linear-gradient(135deg, #161616, #2a2a2a); color: #fff; padding: 5cqw 5.5cqw; grid-template-rows: auto 1fr auto; gap: 3cqw; }
+.vm.new h4 { margin: 0; font-size: 4.6cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; max-width: 85%; }
+.vm.new .vm-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; min-height: 0; }
+.vm.new ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2cqw; align-content: center; }
+.vm.new li { background: rgba(255,255,255,0.1); border-radius: 2.4cqw 0.6cqw 2.4cqw 0.6cqw; padding: 2cqw 2.4cqw; font-size: 2.2cqw; font-weight: 600; line-height: 1.3; }
+.vm.new li b { display: block; color: #8fa6ff; font-size: 3cqw; margin-bottom: 0.4cqw; }
+.vm-chart.clear { border: 0; height: 100%; padding-bottom: 5cqw; }
+.vm-chart.clear i { background: rgba(255,255,255,0.25); border-radius: 1cqw 1cqw 0 0; }
+.vm-chart.clear i:last-of-type { background: #8fa6ff; }
+.vm-chart.clear span { font-size: 2cqw; font-weight: 700; font-family: var(--font); }
+.vm.new .q { background: #2346d8; color: #fff; border-radius: 99cqw; padding: 1.5cqw 3cqw; font-weight: 800; font-size: 2.1cqw; justify-self: start; }
+.pen { position: absolute; pointer-events: none; }
+.pen.ring { border: 0.45cqw solid var(--pen); border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; transform: rotate(-2deg); }
+.pen.num { width: 5.2cqw; height: 5.2cqw; border-radius: 50%; background: var(--pen); color: #fff; font: 800 2.8cqw/5.2cqw var(--font); text-align: center; }
+.r1 { left: 3%; top: 21%; width: 63%; height: 43%; } .n1 { left: 1%; top: 17%; }
+.r2 { left: 3.5%; top: 64%; width: 62%; height: 30%; transform: rotate(1.5deg); } .n2 { left: 1%; top: 82%; }
+.r3 { left: 67%; top: 20%; width: 31%; height: 50%; } .n3 { left: 93%; top: 15%; }
+.r4 { left: 3%; top: 4%; width: 48%; height: 14%; } .n4 { left: 49%; top: 2%; }
+.pairs { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: pair; }
+.pairs li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); counter-increment: pair; }
+.pairs li::before { content: counter(pair); width: 30px; height: 30px; border-radius: 50%; background: var(--pen); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.9rem; }
+.say { margin: 0; display: grid; gap: 4px; }
+.say q { quotes: "\201C" "\201D"; font-weight: 800; font-size: 1.12rem; line-height: 1.3; }
+.say.bad q { color: var(--ink); }
+.say.good q { color: var(--marker); }
+.say span { color: var(--muted); font-size: 0.95rem; }
+.closer { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.closer p { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; }
+@media (max-width: 760px) {
+  .verdict { grid-template-columns: 1fr; gap: 24px; }
+  .pairs li { grid-template-columns: 36px minmax(0, 1fr); }
+  .pairs li .say.good { grid-column: 2; }
+}
 </style>
 </head>
 <body>
@@ -360,8 +390,8 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
     <div class="ghost" aria-hidden="true">BAB I</div>
     <div class="wrap">
       <div class="hero-copy">
-        <h1>Slide kamu bukan tempat menyalin Bab 1.</h1>
-        <p class="lede">Materi rumit jadi slide yang jelas dan enak ditonton.</p>
+        <h1>Buat kamu yang lagi bikin <span class="hl">presentasi serius</span></h1>
+        <p class="lede">Presentasimu yang serius itu harus berkesan.</p>
         <ul class="uses" aria-label="Cocok untuk">
           <li>Sidang skripsi</li><li>Seminar proposal</li><li>Lomba dan PKM</li><li>Konferensi</li><li>Presentasi penelitian</li>
         </ul>
@@ -403,39 +433,55 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
   <section class="block" id="masalah">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Masalah ini mungkin ada di presentasimu</h2>
+        <h2>Kesan mana yang kamu harapkan dari presentasimu?</h2>
       </div>
-      <div class="problems">
-        <div class="problem">
-          <svg viewBox="0 0 128 72" aria-hidden="true"><rect class="h" x="10" y="8" width="54" height="6" rx="2"/><rect class="s" x="10" y="20" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="26" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="32" width="104" height="3" rx="1.5"/><rect class="s" x="10" y="38" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="44" width="100" height="3" rx="1.5"/><rect class="s" x="10" y="50" width="108" height="3" rx="1.5"/><rect class="s" x="10" y="56" width="70" height="3" rx="1.5"/></svg>
-          <h3>Paragraf dipindah utuh ke slide</h3>
-          <p>Penonton sibuk membaca dan berhenti mendengarkan.</p>
-        </div>
-        <div class="problem">
-          <svg viewBox="0 0 128 72" aria-hidden="true"><rect class="h" x="10" y="8" width="34" height="4" rx="2"/><g class="s"><rect x="10" y="17" width="108" height="1.4"/><rect x="10" y="21" width="108" height="1.4"/><rect x="10" y="25" width="104" height="1.4"/><rect x="10" y="29" width="108" height="1.4"/><rect x="10" y="33" width="98" height="1.4"/><rect x="10" y="37" width="108" height="1.4"/><rect x="10" y="41" width="108" height="1.4"/><rect x="10" y="45" width="102" height="1.4"/><rect x="10" y="49" width="108" height="1.4"/><rect x="10" y="53" width="108" height="1.4"/><rect x="10" y="57" width="90" height="1.4"/><rect x="10" y="61" width="60" height="1.4"/></g></svg>
-          <h3>Huruf terlalu kecil</h3>
-          <p>Supaya semua muat, huruf dikecilkan sampai tidak terbaca dari kursi belakang.</p>
-        </div>
-        <div class="problem">
-          <svg viewBox="0 0 128 72" aria-hidden="true"><defs><filter id="blur1"><feGaussianBlur stdDeviation="1.8"/></filter></defs><g filter="url(#blur1)"><rect class="s" x="22" y="40" width="12" height="20"/><rect class="s" x="40" y="28" width="12" height="32"/><rect class="h" x="58" y="18" width="12" height="42"/><rect class="s" x="76" y="34" width="12" height="26"/><rect class="s" x="94" y="24" width="12" height="36"/><rect class="s" x="16" y="60" width="96" height="1.5"/></g><rect class="s" x="16" y="8" width="40" height="3" rx="1.5" filter="url(#blur1)"/></svg>
-          <h3>Grafik hasil tangkapan layar</h3>
-          <p>Angkanya buram dan tidak terbaca di proyektor.</p>
-        </div>
-        <div class="problem">
-          <svg viewBox="0 0 128 72" aria-hidden="true"><rect class="s" x="10" y="10" width="30" height="20" rx="3" opacity="0.5"/><rect class="s" x="50" y="40" width="30" height="20" rx="3" opacity="0.5"/><rect class="s" x="88" y="12" width="30" height="20" rx="3" opacity="0.5"/><rect class="s" x="14" y="44" width="24" height="14" rx="3" opacity="0.5"/><text class="r" x="64" y="32" font-size="22" font-weight="800" text-anchor="middle" font-family="sans-serif">?</text></svg>
-          <h3>Tidak ada alur cerita</h3>
-          <p>Penonton tidak tahu masalah apa yang sedang dijawab.</p>
-        </div>
+      <div class="verdict">
+        <figure class="v bad">
+          <figcaption>Yang sering terjadi</figcaption>
+          <div class="v-slide" aria-hidden="true">
+            <div class="vm old">
+              <h4>BAB I. Latar Belakang</h4>
+              <div class="vm-body">
+                <div class="vm-text">
+                  <p>Permasalahan sampah plastik merupakan salah satu permasalahan lingkungan yang hingga saat ini masih menjadi perhatian berbagai pihak, termasuk di lingkungan perguruan tinggi. Kantin kampus sebagai pusat aktivitas makan dan minum mahasiswa menghasilkan sampah plastik dalam jumlah yang tidak sedikit setiap harinya.</p>
+                  <p>Berdasarkan hasil observasi awal yang dilakukan oleh peneliti, sampah plastik dan sampah organik di kantin kampus masih dibuang ke dalam tempat sampah yang sama tanpa adanya proses pemilahan terlebih dahulu.</p>
+                  <p class="tiny">Selain itu, hingga saat ini belum terdapat data yang memadai mengenai jumlah timbulan sampah plastik pada masing-masing fakultas, sehingga perencanaan pengelolaan sampah belum dapat dilakukan secara tepat sasaran. Oleh karena itu, penelitian ini bertujuan untuk merumuskan sistem pemilahan sampah yang dapat berjalan secara efektif di kantin kampus.</p>
+                </div>
+                <div class="vm-chart"><i style="height:40%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:88%"></i><span>Gambar 1.1 Volume sampah (kg)</span></div>
+              </div>
+            </div>
+            <span class="pen ring r1"></span><span class="pen num n1">1</span>
+            <span class="pen ring r2"></span><span class="pen num n2">2</span>
+            <span class="pen ring r3"></span><span class="pen num n3">3</span>
+            <span class="pen ring r4"></span><span class="pen num n4">4</span>
+          </div>
+        </figure>
+        <figure class="v good">
+          <figcaption>Yang kamu harapkan</figcaption>
+          <div class="v-slide" aria-hidden="true">
+            <div class="vm new">
+              <h4>Sampah plastik kantin kampus belum tertangani</h4>
+              <div class="vm-body">
+                <ul>
+                  <li><b>Tercampur</b>Plastik dan organik di satu tempat</li>
+                  <li><b>Tanpa data</b>Belum ada catatan per fakultas</li>
+                </ul>
+                <div class="vm-chart clear"><i style="height:40%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:88%"></i><span>Volume sampah naik tiap semester</span></div>
+              </div>
+              <span class="q">Bagaimana sistem pilah sampah bisa berjalan di kantin?</span>
+            </div>
+          </div>
+        </figure>
       </div>
-      <div class="evidence">
-        <figure>
-          <blockquote>Dalam survei terhadap 682 penonton presentasi, <mark>72%</mark> memilih pembicara yang membaca slide sebagai salah satu dari tiga hal paling mengganggu. Sebanyak 48,4% memilih kalimat penuh di slide.</blockquote>
-          <figcaption>Dave Paradi, <a href="https://pptideas.blogspot.com/2013/10/insights-from-audiences-results-of-2013.html" target="_blank" rel="noopener">Annoying PowerPoint Survey 2013</a></figcaption>
-        </figure>
-        <figure>
-          <blockquote>Teks di slide yang sama persis dengan ucapan pembicara <mark>menurunkan pemahaman terapan</mark> penonton. Anehnya, penonton justru merasa lebih paham.</blockquote>
-          <figcaption>Fenesi dan Kim (2014), <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00710/full" target="_blank" rel="noopener">Frontiers in Psychology</a></figcaption>
-        </figure>
+      <ol class="pairs">
+        <li><p class="say bad"><q>Kamu presentasi atau membacakan skripsi?</q><span>Paragraf dipindah utuh ke slide.</span></p><p class="say good"><q>Presentasinya bagus!</q></p></li>
+        <li><p class="say bad"><q>Tulisannya kebaca dari belakang?</q><span>Huruf dikecilkan supaya semua muat.</span></p><p class="say good"><q>Slidenya enak dilihat.</q></p></li>
+        <li><p class="say bad"><q>Grafik ini angkanya berapa?</q><span>Grafik hasil tangkapan layar yang buram.</span></p><p class="say good"><q>Datanya mudah dipahami.</q></p></li>
+        <li><p class="say bad"><q>Jadi, masalah yang mau kamu jawab apa?</q><span>Slide tidak punya alur cerita.</span></p><p class="say good"><q>Alurnya runtut, pesannya sampai.</q></p></li>
+      </ol>
+      <div class="closer">
+        <p>Biar saya bantu bereskan.</p>
+        <a class="btn marker js-wa" href="#kontak">Chat saya</a>
       </div>
     </div>
   </section>
@@ -448,7 +494,7 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
       <ol class="steps">
         <li><h3>Brief</h3><p>Kirim materi, tenggat, durasi, dan siapa penontonnya.</p></li>
         <li><h3>Storyboard</h3><p>Saya susun urutan slide. Kamu setujui sebelum desain dimulai.</p></li>
-        <li><h3>Desain</h3><p>Slide didesain. Animasi ditambahkan jika dipesan.</p></li>
+        <li><h3>Desain</h3><p>Animasi sesuai pesanan.</p></li>
         <li><h3>Revisi dan kirim</h3><p>Tiga putaran revisi. File dikirim dalam PowerPoint atau Google Slides.</p></li>
       </ol>
     </div>
@@ -461,7 +507,6 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
       </div>
       <div class="cases" id="cases"></div>
       <div class="mid-cta">
-        <p>Mau slide-mu dikerjakan seperti ini?</p>
         <a class="btn" href="#hitung">Hitung perkiraan biaya</a>
       </div>
     </div>
@@ -471,14 +516,13 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
     <div class="wrap">
       <div class="sec-head">
         <h2>Harga</h2>
-        <p class="lede">Harga desain dihitung per slide isi. Cover dan penutup tidak dihitung.</p>
       </div>
       <div class="packages" id="packages"></div>
       <div class="calc" id="hitung">
         <div class="calc-form">
           <h3>Hitung perkiraan biaya</h3>
           <label>Layanan<select id="c-svc"></select></label>
-          <label>Jumlah slide isi<input id="c-n" type="number" inputmode="numeric" min="1" max="200" value="15"></label>
+          <label>Jumlah slide isi (cover dan penutup gratis)<input id="c-n" type="number" inputmode="numeric" min="1" max="200" value="15"></label>
           <label>Animasi<select id="c-anim"><option value="0">Tanpa animasi</option><option value="5000">Animasi dasar</option><option value="20000">Animasi signature</option></select></label>
           <label>Jenis presentasi<select id="c-type"><option>Sidang skripsi</option><option>Seminar proposal</option><option>Lomba atau PKM</option><option>Konferensi</option><option>Presentasi penelitian</option><option>Lainnya</option></select></label>
           <label>Tenggat<input id="c-due" type="date"></label>
@@ -489,14 +533,13 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
           <p class="calc-break" id="c-break"></p>
           <p class="calc-note" id="c-note"></p>
           <a class="btn marker" id="c-wa" href="#kontak">Kirim brief lewat WhatsApp</a>
-          <p class="calc-fine">Harga final dikonfirmasi lewat chat.</p>
         </div>
       </div>
       <h3 class="sub-h">Harga satuan</h3>
       <div class="price-list" id="services"></div>
       <h3 class="sub-h">Tambahan</h3>
       <div class="price-list addons" id="addons"></div>
-      <p class="price-foot">Lebih dari 30 slide atau tenggat khusus? Tanyakan lewat chat untuk penawaran. <a href="syarat.html">Syarat dan Ketentuan berlaku.</a></p>
+      <p class="price-foot">Lebih dari 30 slide? Tanyakan lewat chat. <a href="syarat.html">Syarat dan Ketentuan berlaku.</a></p>
     </div>
   </section>
 
@@ -527,7 +570,7 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
   <section class="contact" id="kontak">
     <div class="wrap">
       <h2>Ceritakan presentasimu</h2>
-      <p class="lede">Kirim jenis presentasi, jumlah slide, dan tenggat. Saya balas dengan harga dan jadwal. Chat dibalas setiap hari pukul 09.00 sampai 22.00 WIB.</p>
+      <p class="contact-hours">Chat dibalas setiap hari pukul 09.00 sampai 22.00 WIB.</p>
       <a class="btn marker js-wa" href="#kontak">Chat via WhatsApp</a>
       <div class="contact-lines">
         <span>WhatsApp <strong id="wa-num"></strong> <button class="copy" type="button" data-copy="wa">Salin</button></span>
@@ -614,7 +657,7 @@ window.SITE = {
   ],
 
   addons: [
-    { name: "Animasi dasar", desc: "Transisi dan animasi masuk yang rapi", price: "Tambah Rp5.000 per slide" },
+    { name: "Animasi dasar", desc: "", price: "Tambah Rp5.000 per slide" },
     { name: "Animasi signature", desc: "Morph, zoom, dan gerak custom", price: "Tambah Rp20.000 per slide" },
     { name: "Revisi tambahan", desc: "Di luar tiga putaran yang sudah termasuk", price: "Rp50.000 per putaran" }
   ],
@@ -632,7 +675,6 @@ window.SITE = {
     },
     {
       name: "Paket Lomba dan Konferensi",
-      note: "PKM, PIMNAS, lomba karya tulis, dan konferensi",
       price: "Rp850.000",
       featured: true,
       items: [
@@ -744,7 +786,7 @@ window.SITE = {
   function row(name, desc, priceHTML) {
     var r = el("div", "price-row");
     r.appendChild(el("h3", null, esc(name)));
-    r.appendChild(el("p", null, esc(desc)));
+    if (desc) r.appendChild(el("p", null, esc(desc)));
     r.appendChild(el("div", "amt", priceHTML));
     return r;
   }
