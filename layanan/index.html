@@ -260,10 +260,8 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 .calc { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--surface); scroll-margin-top: 90px; }
 .calc-form { padding: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; align-content: start; }
 .calc-form h3 { grid-column: 1 / -1; }
-.calc-form label:last-child { grid-column: 1 / -1; }
-.calc-form label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
-.calc-form select, .calc-form input { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
-.calc-form select:focus-visible, .calc-form input:focus-visible { outline: 3px solid var(--marker); outline-offset: 1px; }
+.n-field input { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
+.n-field input:focus-visible { outline: 3px solid var(--marker); outline-offset: 1px; }
 .calc-out { padding: 30px; background: var(--stage); color: var(--stage-ink); display: grid; gap: 8px; align-content: center; }
 .calc-label { color: var(--stage-muted); font-size: 0.9rem; }
 .calc-total { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #8fa6ff; line-height: 1.1; }
@@ -396,6 +394,33 @@ section.block { padding-block: clamp(44px, 5vw, 60px); }
 .exp { display: flex; flex-wrap: wrap; gap: 10px; }
 .exp li { padding: 9px 16px; border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 600; font-size: 0.95rem; }
 @media (max-width: 760px) { .about .wrap { grid-template-columns: 1fr; gap: 28px; } .portrait { max-width: 240px; } .exp { display: flex; } }
+/* pricing: one calculator replaces the unit and add-on tables */
+.calc { margin-top: 20px; }
+.calc-form { grid-template-columns: 1fr; gap: 22px; padding: 30px; }
+.calc-form h3 { font-size: 1.15rem; }
+.opt { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.opt legend, .n-field { font-weight: 700; font-size: 0.9rem; color: var(--muted); padding: 0; }
+.opt legend { margin-bottom: 10px; }
+.svc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.svc-card, .pills label { position: relative; cursor: pointer; }
+.svc-card input, .pills input { position: absolute; opacity: 0; pointer-events: none; }
+.svc-card > span { display: grid; gap: 4px; align-content: start; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); transition: border-color .15s, background .15s; }
+.svc-card b { color: var(--ink); font-size: 1rem; }
+.svc-card strong { font-size: 1.35rem; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.svc-card strong small { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.svc-card em { font-style: normal; font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+.svc-card input:checked + span { border-color: var(--marker); background: color-mix(in srgb, var(--marker) 7%, var(--surface)); }
+.svc-card input:focus-visible + span, .pills input:focus-visible + span { outline: 3px solid var(--marker); outline-offset: 2px; }
+.n-field { display: grid; gap: 8px; max-width: 220px; }
+.n-field small { font-weight: 500; font-size: 0.82rem; }
+.n-field input { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills span { display: inline-block; padding: 9px 16px; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 700; font-size: 0.92rem; color: var(--ink); background: var(--paper); }
+.pills em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 0.82rem; margin-left: 4px; }
+.pills input:checked + span { border-color: var(--marker); background: var(--marker); color: var(--marker-ink); }
+.pills input:checked + span em { color: inherit; opacity: .85; }
+.price-foot { margin-top: 16px; }
+@media (max-width: 760px) { .svc-cards { grid-template-columns: 1fr; } .calc-form { padding: 22px; } }
 </style>
 </head>
 <body>
@@ -550,12 +575,20 @@ section.block { padding-block: clamp(44px, 5vw, 60px); }
       <div class="packages" id="packages"></div>
       <div class="calc" id="hitung">
         <div class="calc-form">
-          <h3>Hitung perkiraan biaya</h3>
-          <label>Layanan<select id="c-svc"></select></label>
-          <label>Jumlah slide isi (cover dan penutup gratis)<input id="c-n" type="number" inputmode="numeric" min="1" max="200" value="15"></label>
-          <label>Animasi<select id="c-anim"><option value="0">Tanpa animasi</option><option value="5000">Animasi dasar</option><option value="20000">Animasi signature</option></select></label>
-          <label>Jenis presentasi<select id="c-type"><option>Sidang skripsi</option><option>Seminar proposal</option><option>Lomba atau PKM</option><option>Konferensi</option><option>Presentasi penelitian</option><option>Lainnya</option></select></label>
-          <label>Tenggat<input id="c-due" type="date"></label>
+          <h3>Hitung sendiri</h3>
+          <fieldset class="opt">
+            <legend>Layanan</legend>
+            <div class="svc-cards" id="c-svc"></div>
+          </fieldset>
+          <label class="n-field">Jumlah slide isi<input id="c-n" type="number" inputmode="numeric" min="1" max="200" value="15"><small>Cover dan penutup gratis</small></label>
+          <fieldset class="opt">
+            <legend>Animasi</legend>
+            <div class="pills" id="c-anim">
+              <label><input type="radio" name="anim" value="0" checked><span>Tanpa</span></label>
+              <label><input type="radio" name="anim" value="5000"><span>Dasar <em>tambah Rp5.000</em></span></label>
+              <label><input type="radio" name="anim" value="20000"><span>Signature <em>tambah Rp20.000</em></span></label>
+            </div>
+          </fieldset>
         </div>
         <div class="calc-out" aria-live="polite">
           <p class="calc-label">Perkiraan biaya</p>
@@ -565,11 +598,7 @@ section.block { padding-block: clamp(44px, 5vw, 60px); }
           <a class="btn marker" id="c-wa" href="#kontak">Kirim brief lewat WhatsApp</a>
         </div>
       </div>
-      <h3 class="sub-h">Harga satuan</h3>
-      <div class="price-list" id="services"></div>
-      <h3 class="sub-h">Tambahan</h3>
-      <div class="price-list addons" id="addons"></div>
-      <p class="price-foot">Lebih dari 30 slide? Tanyakan lewat chat. <a href="syarat.html">Syarat dan Ketentuan berlaku.</a></p>
+      <p class="price-foot">Revisi tambahan Rp50.000 per putaran. Lebih dari 30 slide? Tanyakan lewat chat. <a href="syarat.html">Syarat dan Ketentuan berlaku.</a></p>
     </div>
   </section>
 
@@ -679,14 +708,14 @@ window.SITE = {
   services: [
     {
       name: "Rework Visual",
-      desc: "Isi dan urutan slide dari kamu tetap. Saya desain ulang tampilannya.",
+      desc: "Isi slide tetap. Tampilannya saya desain ulang.",
       price: "Rp15.000",
       rate: 15000, min: 10,
       unit: "per slide, minimal 10 slide"
     },
     {
       name: "Simplify and Design",
-      desc: "Dari dokumen, laporan, atau slide padat teks. Saya sederhanakan isinya jadi alur slide, lalu saya desain.",
+      desc: "Dokumen atau slide padat saya ringkas jadi alur slide, lalu saya desain.",
       price: "Rp25.000",
       rate: 25000, min: 10,
       unit: "per slide, minimal 10 slide"
@@ -827,12 +856,7 @@ window.SITE = {
     r.appendChild(el("div", "amt", priceHTML));
     return r;
   }
-  S.services.forEach(function (s) {
-    $("#services").appendChild(row(s.name, s.desc, "<b>" + esc(s.price) + "</b><small>" + esc(s.unit) + "</small>"));
-  });
-  S.addons.forEach(function (a) {
-    $("#addons").appendChild(row(a.name, a.desc, esc(a.price)));
-  });
+
   S.packages.forEach(function (p) {
     var d = el("div", "pack" + (p.featured ? " featured" : ""));
     d.appendChild(el("h3", null, esc(p.name)));
@@ -857,43 +881,48 @@ window.SITE = {
   });
 
   // Calculator
-  var svc = $("#c-svc"), nIn = $("#c-n"), anim = $("#c-anim"), typ = $("#c-type"), due = $("#c-due");
+  var svcBox = $("#c-svc"), nIn = $("#c-n");
   var priced = S.services.filter(function (x) { return x.rate; });
-  priced.forEach(function (x, i) { var o = document.createElement("option"); o.value = i; o.textContent = x.name; svc.appendChild(o); });
+  priced.forEach(function (x, i) {
+    var l = el("label", "svc-card", '<input type="radio" name="svc" value="' + i + '"' + (i === 0 ? " checked" : "") + '>' +
+      '<span><b>' + esc(x.name) + '</b><strong>' + esc(x.price) + '<small> per slide</small></strong><em>' + esc(x.desc) + '</em></span>');
+    svcBox.appendChild(l);
+  });
+  var pick = function (name) { var c = document.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : null; };
+  var setPick = function (name, v) { var c = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (c) c.checked = true; };
   var rp = function (v) { return "Rp" + Math.round(v).toLocaleString("id-ID"); };
   var store = { get: function () { try { return JSON.parse(localStorage.getItem("calc") || "{}"); } catch (e) { return {}; } },
                 set: function (v) { try { localStorage.setItem("calc", JSON.stringify(v)); } catch (e) {} } };
   var saved = store.get();
-  if (saved.svc != null && priced[saved.svc]) svc.value = saved.svc;
+  if (saved.svc != null) setPick("svc", saved.svc);
   if (saved.n) nIn.value = saved.n;
-  if (saved.anim != null) anim.value = saved.anim;
-  if (saved.typ) typ.value = saved.typ;
+  if (saved.anim != null) setPick("anim", saved.anim);
+  var animNames = { "0": "Tanpa animasi", "5000": "Animasi dasar", "20000": "Animasi signature" };
   function calc() {
-    var x = priced[+svc.value] || priced[0];
+    var x = priced[+pick("svc")] || priced[0];
     var n = Math.max(1, Math.min(200, parseInt(nIn.value, 10) || 0));
     var billed = Math.max(n, x.min);
-    var a = +anim.value;
+    var a = +(pick("anim") || 0);
     var total = billed * (x.rate + a);
-    $("#c-total").textContent = (x.from ? "Mulai " : "") + rp(total);
-    $("#c-break").textContent = billed + " slide x " + rp(x.rate + a) + " per slide";
+    $("#c-total").textContent = rp(total);
+    $("#c-break").textContent = billed + " slide x " + rp(x.rate + a);
     var notes = [];
-    if (n < x.min) notes.push("Minimal " + x.min + " slide untuk layanan ini.");
-    if (n > 15 || a === 20000) notes.push("Tenggat disepakati lewat chat, di luar janji 24 jam.");
+    if (n < x.min) notes.push("Minimal " + x.min + " slide.");
+    if (n > 15 || a === 20000) notes.push("Tenggat disepakati lewat chat.");
     $("#c-note").textContent = notes.join(" ");
-    var animName = anim.options[anim.selectedIndex].text;
     var msg = "Halo Kamyl, saya mau pesan desain presentasi.\n" +
-      "Jenis presentasi: " + typ.value + "\n" +
       "Layanan: " + x.name + "\n" +
       "Jumlah slide isi: " + n + "\n" +
-      "Animasi: " + animName + "\n" +
-      "Tenggat: " + (due.value || "belum ditentukan") + "\n" +
-      "Perkiraan dari situs: " + (x.from ? "mulai " : "") + rp(total);
+      "Animasi: " + animNames[String(a)] + "\n" +
+      "Perkiraan dari situs: " + rp(total) + "\n" +
+      "Jenis presentasi: \n" +
+      "Tenggat: ";
     var b = $("#c-wa");
     b.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(msg);
     b.target = "_blank"; b.rel = "noopener";
-    store.set({ svc: svc.value, n: nIn.value, anim: anim.value, typ: typ.value });
+    store.set({ svc: pick("svc"), n: nIn.value, anim: String(a) });
   }
-  [svc, nIn, anim, typ, due].forEach(function (e) { e.addEventListener("input", calc); e.addEventListener("change", calc); });
+  document.querySelectorAll('#hitung input').forEach(function (e) { e.addEventListener("input", calc); e.addEventListener("change", calc); });
   calc();
 
   // Hero slider with one sweep on load
