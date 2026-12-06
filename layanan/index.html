@@ -379,6 +379,14 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
   .verdict { grid-template-columns: 1fr; gap: 20px; }
   .v { grid-row: auto; grid-template-rows: none; padding: 18px; }
   }
+/* spacing scale: 60px per section edge on desktop, 44px on phones */
+section.block { padding-block: clamp(44px, 5vw, 60px); }
+.sec-head { margin-bottom: clamp(24px, 3vw, 32px); }
+.cases { gap: clamp(56px, 6vw, 72px); }
+.closer { margin-top: 40px; }
+.hero .wrap { padding-block: 72px 96px; }
+.contact .wrap { padding-block: clamp(72px, 8vw, 96px) 72px; }
+@media (max-width: 900px) { .hero .wrap { padding-block: 40px 64px; } }
 </style>
 </head>
 <body>
