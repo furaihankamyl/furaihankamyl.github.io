@@ -285,6 +285,11 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 .portrait::before { content: ""; position: absolute; left: 50%; top: 14%; transform: translateX(-50%); width: 78%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.55); }
 .portrait img { position: absolute; left: 2%; bottom: 0; width: 80%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
 .about-intro { display: grid; gap: 16px; }
+.exp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+.exp li { display: grid; gap: 4px; padding-top: 14px; border-top: 2px solid var(--marker); }
+.exp b { font-size: 1.02rem; }
+.exp span { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 760px) { .exp { grid-template-columns: 1fr; } }
 .text-link { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: var(--marker); text-underline-offset: 4px; justify-self: start; }
 .creds { list-style: none; margin: 0; padding: 0; display: grid; }
 .creds li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--line); }
@@ -297,7 +302,7 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 /* scroll-linked reveal, from a visible resting state */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .v, .pairs li, .steps li, .case, .pack, .creds li {
+    .v, .steps li, .case, .pack, .creds li {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
@@ -320,12 +325,16 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 
 /* kesan: bad vs good slide */
 :root { --pen: #d3362b; }
-.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.v { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.v { margin: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 20px; min-width: 0; padding: 24px; border-radius: 20px; }
+.v.bad { background: var(--surface); border: 1px solid var(--line); }
+.v.good { background: var(--stage); color: var(--stage-ink); }
 .v figcaption { font-weight: 800; font-size: 0.82rem; letter-spacing: .08em; text-transform: uppercase; }
 .v.bad figcaption { color: var(--pen); }
-.v.good figcaption { color: var(--marker); }
-.v-slide { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); container-type: inline-size; }
+.v.good figcaption { color: #8fa6ff; }
+.v-slide { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; container-type: inline-size; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.v.bad .v-slide { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.07); }
+.v.good .v-slide { box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .vm { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; }
 .vm.old { background: #fff; color: #1b1b1b; font-family: var(--font-old); padding: 4.5cqw 5cqw; gap: 2cqw; }
 .vm.old h4 { margin: 0; font-size: 4cqw; }
@@ -348,27 +357,28 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
 .vm-chart.clear span { font-size: 2cqw; font-weight: 700; font-family: var(--font); }
 .vm.new .q { background: #2346d8; color: #fff; border-radius: 99cqw; padding: 1.5cqw 3cqw; font-weight: 800; font-size: 2.1cqw; justify-self: start; }
 .pen { position: absolute; pointer-events: none; }
-.pen.ring { border: 0.45cqw solid var(--pen); border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; transform: rotate(-2deg); }
+.pen.ring { border: 0.32cqw solid var(--pen); border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; transform: rotate(-2deg); }
 .pen.num { width: 5.2cqw; height: 5.2cqw; border-radius: 50%; background: var(--pen); color: #fff; font: 800 2.8cqw/5.2cqw var(--font); text-align: center; }
 .r1 { left: 3%; top: 21%; width: 63%; height: 43%; } .n1 { left: 1%; top: 17%; }
 .r2 { left: 3.5%; top: 64%; width: 62%; height: 30%; transform: rotate(1.5deg); } .n2 { left: 1%; top: 82%; }
 .r3 { left: 67%; top: 20%; width: 31%; height: 50%; } .n3 { left: 93%; top: 15%; }
 .r4 { left: 3%; top: 4%; width: 48%; height: 14%; } .n4 { left: 49%; top: 2%; }
-.pairs { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: pair; }
-.pairs li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); counter-increment: pair; }
-.pairs li::before { content: counter(pair); width: 30px; height: 30px; border-radius: 50%; background: var(--pen); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.9rem; }
-.say { margin: 0; display: grid; gap: 4px; }
-.say q { quotes: "\201C" "\201D"; font-weight: 800; font-size: 1.12rem; line-height: 1.3; }
-.say.bad q { color: var(--ink); }
-.say.good q { color: var(--marker); }
-.say span { color: var(--muted); font-size: 0.95rem; }
+.says { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; align-content: start; }
+.says li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 12px; }
+.says li::before { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; }
+.says.bad { counter-reset: say; }
+.says.bad li { counter-increment: say; }
+.says.bad li::before { content: counter(say); background: var(--pen); color: #fff; }
+.says.good li::before { content: "\2713"; background: #2346d8; color: #fff; }
+.says q { quotes: "\201C" "\201D"; font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.says span { font-size: 0.92rem; color: var(--muted); }
+.v.good .says span { color: var(--stage-muted); }
 .closer { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 .closer p { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; }
 @media (max-width: 760px) {
-  .verdict { grid-template-columns: 1fr; gap: 24px; }
-  .pairs li { grid-template-columns: 36px minmax(0, 1fr); }
-  .pairs li .say.good { grid-column: 2; }
-}
+  .verdict { grid-template-columns: 1fr; gap: 20px; }
+  .v { grid-row: auto; grid-template-rows: none; padding: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -455,6 +465,12 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
             <span class="pen ring r3"></span><span class="pen num n3">3</span>
             <span class="pen ring r4"></span><span class="pen num n4">4</span>
           </div>
+          <ol class="says bad">
+            <li><q>Kamu presentasi atau membacakan skripsi?</q><span>Paragraf dipindah utuh ke slide.</span></li>
+            <li><q>Tulisannya kebaca dari belakang?</q><span>Huruf dikecilkan supaya semua muat.</span></li>
+            <li><q>Grafik ini angkanya berapa?</q><span>Grafik hasil tangkapan layar yang buram.</span></li>
+            <li><q>Jadi, masalah yang mau kamu jawab apa?</q><span>Slide tidak punya alur cerita.</span></li>
+          </ol>
         </figure>
         <figure class="v good">
           <figcaption>Yang kamu harapkan</figcaption>
@@ -471,14 +487,14 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
               <span class="q">Bagaimana sistem pilah sampah bisa berjalan di kantin?</span>
             </div>
           </div>
+          <ul class="says good">
+            <li><q>Presentasinya bagus!</q><span>Poin singkat, kamu yang bercerita.</span></li>
+            <li><q>Slidenya enak dilihat.</q><span>Huruf besar dan lega.</span></li>
+            <li><q>Datanya mudah dipahami.</q><span>Grafik digambar ulang, angka penting ditandai.</span></li>
+            <li><q>Alurnya runtut, pesannya sampai.</q><span>Judul slide menyambung jadi satu cerita.</span></li>
+          </ul>
         </figure>
       </div>
-      <ol class="pairs">
-        <li><p class="say bad"><q>Kamu presentasi atau membacakan skripsi?</q><span>Paragraf dipindah utuh ke slide.</span></p><p class="say good"><q>Presentasinya bagus!</q></p></li>
-        <li><p class="say bad"><q>Tulisannya kebaca dari belakang?</q><span>Huruf dikecilkan supaya semua muat.</span></p><p class="say good"><q>Slidenya enak dilihat.</q></p></li>
-        <li><p class="say bad"><q>Grafik ini angkanya berapa?</q><span>Grafik hasil tangkapan layar yang buram.</span></p><p class="say good"><q>Datanya mudah dipahami.</q></p></li>
-        <li><p class="say bad"><q>Jadi, masalah yang mau kamu jawab apa?</q><span>Slide tidak punya alur cerita.</span></p><p class="say good"><q>Alurnya runtut, pesannya sampai.</q></p></li>
-      </ol>
       <div class="closer">
         <p>Biar saya bantu bereskan.</p>
         <a class="btn marker js-wa" href="#kontak">Chat saya</a>
@@ -560,9 +576,15 @@ section.band { background: linear-gradient(to bottom, transparent, color-mix(in 
       <div class="about-body">
         <div class="about-intro">
           <h2>Halo, saya Kamyl.</h2>
-          <p class="lede">Saya bekerja di bidang kebijakan publik dan hubungan pemerintah di Jakarta. Pekerjaan saya mengubah analisis yang rumit jadi pesan yang meyakinkan.</p>
-          <a class="text-link" href="https://furaihankamyl.github.io/" target="_blank" rel="noopener">Profil lengkap</a>
+          <p class="lede">Pekerjaan saya sehari-hari adalah membuat materi yang rumit bisa dipahami orang yang sibuk.</p>
         </div>
+        <ul class="exp">
+          <li><b>Paparan untuk DPR dan kementerian</b><span>Menyiapkan deck dan talking points untuk rapat dengan komisi DPR dan kementerian.</span></li>
+          <li><b>Deck untuk pimpinan perusahaan</b><span>Menyusun ulang deck strategi dan laporan mingguan supaya bisa dibaca dalam beberapa menit.</span></li>
+          <li><b>Hasil riset jadi materi publik</b><span>Mengubah studi bersama lembaga riset dan universitas jadi materi peluncuran dan publikasi.</span></li>
+          <li><b>Slide tim lomba mahasiswa</b><span>Mendesain dan menyusun alur paparan tim PKM, dari draf sampai hari presentasi.</span></li>
+        </ul>
+        <a class="text-link" href="https://furaihankamyl.github.io/" target="_blank" rel="noopener">Profil lengkap</a>
       </div>
     </div>
   </section>
