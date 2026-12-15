@@ -435,7 +435,7 @@ function renderPublications() {
       return `
         <div class="pub-card has-explainer fade-up" style="--d:${Math.min(i, 6) * 70}"
           onclick="window.location.href='${explainerUrl}'">
-          <div class="pub-year">${pub.year}<span class="pub-badge">Explainer</span></div>
+          <div class="pub-year">${pub.year}</div>
           <div class="pub-title">${pub.explainerTitle || pub.title}</div>
           <div class="pub-venue">${byline} · ${pub.venue}</div>
           <div class="pub-actions">
@@ -546,7 +546,7 @@ function renderSelected() {
     const href = `${research ? 'research' : 'writing'}/${sel.slug}/`;
     return `
       <a class="sel-row" href="${href}">
-        <div class="sel-meta">${sel.label}<span>${sel.method}</span></div>
+        <div class="sel-meta">${sel.label}</div>
         <div class="sel-main">
           <h3 class="sel-title">${title}</h3>
           <p class="sel-desc">${desc}</p>
