@@ -403,8 +403,8 @@ td:first-child{width:30%;color:var(--mu);font-weight:500}
     <p class="sm mu" style="margin:0">Target bawaan adalah target pribadi yang memberi jarak aman di atas ambang batas. Ini bukan data nilai pesaing. Peringkat ke SKB ditentukan total nilai SKD di formasi Anda.</p>
     </div>
   <div class="card frm" style="margin-top:16px">
-    <h3 style="margin:0">Cadangan dan pindah perangkat</h3>
-    <p class="sm mu" style="margin:0">Progres tersimpan di browser ini saja. Progres di HP dan laptop tidak tersambung otomatis. Browser juga bisa menghapus data bila situs lama tidak dibuka, jadi unduh cadangan seminggu sekali.</p>
+    <h3 style="margin:0">Pindah perangkat</h3>
+    <p class="sm mu" style="margin:0">Setiap jawaban dan centang tersimpan otomatis di browser ini. Bagian ini hanya diperlukan saat pindah HP, laptop, atau browser.</p>
     <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="bk-down">Unduh cadangan</button><button class="btn" id="copy-data">Salin sebagai teks</button></div>
     <label for="bk-file">Gabungkan berkas cadangan<span class="sm mu">Progres dari berkas digabung dengan progres di perangkat ini. Tidak ada yang dihapus.</span><input type="file" id="bk-file" accept=".json,application/json,text/plain"></label>
     <details><summary>Tempel teks cadangan</summary><textarea id="bk-text" rows="4" aria-label="Teks cadangan" style="width:100%;margin-top:8px;font:inherit"></textarea><button class="btn" id="bk-paste">Gabungkan teks</button></details>
@@ -493,12 +493,13 @@ let S = blank();
 try { const raw = localStorage.getItem(LS); if (raw) { const o = JSON.parse(raw); S = Object.assign(blank(), o); } } catch (e) {}
 let DB = null;
 const chains = {};
-const persistLocal = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+let simpanGagal = false;
+const persistLocal = () => { const dulu = simpanGagal; try { localStorage.setItem(LS, JSON.stringify(S)); simpanGagal = false; } catch (e) { simpanGagal = true; } if (dulu !== simpanGagal) setSync('', ''); };
 const pushDoc = (path, val) => { if (!DB) return; chains[path] = (chains[path] || Promise.resolve()).then(() => DB.doc(path).set(val)).catch(e => setSync('Gagal menyimpan ke server, tersimpan di perangkat ini', 'yel')); };
 const save = key => { S[key].u = Date.now(); persistLocal(); pushDoc('state/' + key, S[key]); };
 const saveAtt = a => { S.attempts[a.id] = a; persistLocal(); pushDoc('attempts/' + a.id, a); };
 const delAtt = id => { delete S.attempts[id]; persistLocal(); if (DB) DB.doc('attempts/' + id).delete().catch(() => {}); };
-const setSync = (t, c) => { const e = $('sync'); e.textContent = c === 'green' ? 'Tersinkron' : 'Tersimpan di perangkat'; e.title = t; e.classList.toggle('lokal', c !== 'green'); };
+const setSync = (t, c) => { const e = $('sync'); e.textContent = simpanGagal ? 'Tidak tersimpan' : 'Tersimpan otomatis'; e.title = simpanGagal ? 'Browser menolak penyimpanan. Tutup mode penyamaran atau kosongkan ruang.' : 'Tersimpan otomatis di browser ini'; e.classList.toggle('lokal', simpanGagal); };
 
 async function connect() {
   try {
@@ -1436,7 +1437,7 @@ function renderAll() { if (!C) return; renderRingkasan(); renderBelajar(); rende
     await bootLoad();
     route(); renderAll(); trendRO.observe($('trend'));
     resumeIfActive();
-    connect();
+    persistLocal(); connect();
   } catch (e) { $('nav').insertAdjacentHTML('afterend', '<div class="notice">Gagal memuat materi. Muat ulang halaman.</div>'); }
 })();
 }
