@@ -320,6 +320,23 @@ td:first-child{width:30%;color:var(--mu);font-weight:500}
 @media (max-width:799px){.frm{max-width:none}.off{grid-template-columns:104px minmax(0,1fr)}}
 .blocks ul,.unit ul,.expl ul,.call ul,.amdc ul,#skb .card>ul{list-style:disc}.blocks ol:not(.tl){list-style:decimal}.card>.tag,.card>.btn{justify-self:start}
 #to-home:not([hidden]),#to-result:not([hidden]),#v-timeline .g>div:not(.card),#to-list .card{display:grid;gap:16px;align-content:start}#phases details[open]{padding-bottom:16px}#grid button.f{background:var(--sun);border-color:var(--sun);color:#12163A}.expl p{margin:0 0 8px}.qt{margin:0 0 12px}.mrow .lk a,.mrow .lk button{border-radius:12px;color:var(--accent);font-weight:600}.fig,.blk{margin-top:8px}.uudctl{display:flex!important}.now>summary h3{color:var(--accent)}.uudctl input[type=checkbox]{width:24px;height:24px}
+
+/* cerita per adegan */
+.hf{font-size:17px;margin:24px 0 8px}
+.story{margin:8px 0 8px}.st-top{background:var(--accent-soft);border-radius:16px;padding:16px;margin-bottom:8px}.st-top h3{font-size:20px;line-height:1.25;margin:0 0 8px}.st-top p{margin:0 0 12px!important}
+.st-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}.st-top .track{background:var(--surface)}
+.lnk{background:none;border:0;padding:0;min-height:44px;color:var(--accent);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.scene{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:8px;outline:0}.scene:last-of-type{border-bottom:0}
+.scene h4{font-size:18px;line-height:1.3;margin:0 0 10px}.sc-w{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 2px!important}
+.scene>p{max-width:62ch}
+.fig.foto img{max-width:min(100%,520px);max-height:380px;border-radius:12px;display:block;margin:0 auto}.fig.peta svg{max-width:420px;margin:0 auto}.fig figcaption{margin-top:6px;line-height:1.4}.fig figcaption a{color:inherit;text-decoration:underline}
+.tebak{background:var(--sunk);border-radius:16px;padding:16px;margin-top:8px;display:grid;gap:8px}.tebak .tb-q{margin:0 0 4px!important;font-weight:600}.tebak .tag{margin-right:4px}.tebak .btn{justify-self:start;max-width:100%;white-space:normal;text-align:left;height:auto;padding-block:10px}.tebak .opt:disabled{opacity:1;color:var(--ink);cursor:default}
+.tb-e{margin:4px 0!important}.tb-e.lewat{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted)}
+.st-end{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.recall details{border-top:1px solid var(--line);padding:4px 0}.recall summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.blocks ol.tl{padding-left:0}
+.abbr{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--muted);cursor:help}.abx{color:var(--muted);font-weight:400}
+@media(max-width:640px){table.blk.c3,table.blk.c3 tbody,table.blk.c3 tr,table.blk.c3 td{display:block;width:auto}table.blk.c3 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table.blk.c3 tr{padding:12px 0;border-top:1px solid var(--line)}table.blk.c3 tr:first-child{border-top:0}table.blk.c3 td{border:0;padding:2px 0}table.blk.c3 td:first-child{font-weight:700;font-size:16px}table.blk.c3 td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--muted);font-size:13px}}
 </style>
 </head>
 <body>
@@ -939,8 +956,12 @@ function blocksHTML(bs) {
     if (b.t === 'p') return `<p>${esc(b.v)}</p>`;
     if (b.t === 'h') return `<h3 class="bh">${esc(b.v)}</h3>`;
     if (b.t === 'ul' || b.t === 'ol') return `<${b.t}>${b.v.map(x => `<li>${esc(x)}</li>`).join('')}</${b.t}>`;
-    if (b.t === 'tbl') return `<div class="scroll"><table class="stack blk"><thead><tr>${b.h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    if (b.t === 'img') return `<figure class="fig"><img src="${esc(b.src)}" alt="${esc(b.cap)}"><figcaption class="sm mu">${esc(b.cap)}</figcaption></figure>`;
+    if (b.t === 'tbl') return `<div class="scroll"><table class="stack blk${b.h.length > 2 ? ' c3' : ''}"><thead><tr>${b.h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map((x, i) => `<td data-h="${esc(b.h[i] || '')}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (b.t === 'img') return `<figure class="fig${b.by ? ' foto' : ''}"><img src="${esc(b.src)}" alt="${esc(b.cap)}" loading="lazy"><figcaption class="sm mu">${esc(b.cap)}${b.by ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.by)}, ${esc(b.lic)}</a>` : ''}</figcaption></figure>`;
+    if (b.t === 'svg') return `<figure class="fig peta">${b.v}<figcaption class="sm mu">${esc(b.cap)}</figcaption></figure>`;
+    if (b.t === 'story') return storyHTML(b);
+    if (b.t === 'hf') return `<h3 class="hf">${esc(b.v)}</h3>`;
+    if (b.t === 'recall') return `<div class="recall"><h3 class="hf">Ceritakan kembali</h3><p class="sm mu">Jawab dulu dalam hati atau dengan suara, baru buka jawabannya.</p>${b.v.map(x => `<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}</div>`;
     if (b.t === 'note') return `<div class="trap"><b>Catatan:</b> ${esc(b.v)}</div>`;
     if (b.t === 'ex') return `<div class="exl">${b.v.map(x => `<div class="exr"><p><span class="tag t-red">Kurang tepat</span> ${esc(x.s)}</p><p><span class="tag t-green">Tepat</span> ${esc(x.b)}</p><p class="sm mu">${esc(x.w)}</p></div>`).join('')}</div>`;
     if (b.t === 'amd') return amdHTML();
@@ -958,6 +979,49 @@ const ORG = `<div class="org"><div class="top">UUD 1945, tidak ada lembaga terti
 <div class="grp" style="--c:var(--yel)"><b>Pemeriksa keuangan</b><div class="bx"><b>BPK</b><small>Pasal 23E sampai 23G. Hasil ke DPR, DPD, DPRD</small></div></div>
 </div></div>`;
 
+/* ---------- cerita per adegan: tebak dulu, lalu lanjut ---------- */
+const stAns = {};
+const storyOf = id => C.materi.flatMap(c => c.s).flatMap(s => s.b).find(b => b.t === 'story' && b.id === id);
+function storyHTML(b) {
+  const N = b.s.length, n = Math.min(N, S.checks.v['cr-' + b.id] || 1);
+  return `<div class="story" data-story="${esc(b.id)}"><div class="st-top"><h3>${esc(b.h)}</h3><p>${esc(b.q)}</p><div class="st-bar"><span class="sm">Adegan ${n} dari ${N}</span>${n < N ? '<button type="button" class="lnk" data-st="semua">Tampilkan semua adegan</button>' : ''}</div><div class="track" aria-hidden="true"><i style="width:${n / N * 100}%"></i></div></div>
+    ${b.s.slice(0, n).map((x, i) => { const last = i === n - 1, k = b.id + '-' + i, a = stAns[k]; return `<section class="scene" id="sc-${esc(k)}" tabindex="-1"><p class="sc-w">${esc(x.w)}</p><h4>${i + 1}. ${esc(x.h)}</h4>${blocksHTML(x.b)}${x.g ? (last ? `<div class="tebak" data-i="${i}"><p class="tb-q"><span class="tag t-blue">Tebak dulu</span> ${esc(x.g.q)}</p>${x.g.o.map((o, j) => `<button type="button" class="opt${a == null ? '' : j === x.g.a ? ' ok' : j === a ? ' bad' : ''}" data-o="${j}" ${a == null ? '' : 'disabled'}>${esc(o)}</button>`).join('')}${a == null ? '' : `<p class="tb-e" role="status"><b>${a === x.g.a ? 'Tepat.' : 'Belum tepat.'}</b> ${esc(x.g.e)}</p><button type="button" class="btn pri" data-st="lanjut">Lanjut: ${esc(b.s[i + 1].h)}</button>`}</div>` : `<p class="tb-e lewat">${esc(x.g.e)}</p>`) : ''}</section>`; }).join('')}
+    ${n === N ? '<div class="st-end"><b>Cerita selesai.</b> <button type="button" class="lnk" data-st="ulang">Ulangi dari adegan 1</button></div>' : ''}</div>`;
+}
+function storyClick(e) {
+  const root = e.target.closest('.story'); if (!root) return;
+  const b = storyOf(root.dataset.story), o = e.target.closest('.tebak .opt'), a = e.target.closest('[data-st]'), key = 'cr-' + b.id; let go = null;
+  if (o && !o.disabled) { stAns[b.id + '-' + o.closest('.tebak').dataset.i] = +o.dataset.o; }
+  else if (a) {
+    const n = S.checks.v[key] || 1;
+    if (a.dataset.st === 'lanjut') { S.checks.v[key] = n + 1; go = n; }
+    if (a.dataset.st === 'semua') S.checks.v[key] = b.s.length;
+    if (a.dataset.st === 'ulang') { S.checks.v[key] = 1; for (const k in stAns) if (k.startsWith(b.id + '-')) delete stAns[k]; go = 0; }
+    save('checks');
+  } else return;
+  const w = document.createElement('div'); w.innerHTML = storyHTML(b); const el2 = w.firstElementChild; root.replaceWith(el2); singkatan(el2, false);
+  if (go != null) { const t = $('sc-' + b.id + '-' + go); t.scrollIntoView({block: 'start'}); t.focus({preventScroll: true}); }
+  else if (o) el2.querySelector('.tebak [data-st]')?.focus({preventScroll: true});
+}
+
+/* ---------- singkatan: dijelaskan saat pertama muncul di tiap bagian, dan bisa diketuk ---------- */
+const AB = {APBN:'Anggaran Pendapatan dan Belanja Negara',ASEAN:'Perhimpunan Bangsa-Bangsa Asia Tenggara',ASN:'Aparatur Sipil Negara',BPK:'Badan Pemeriksa Keuangan',BPUPKI:'Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia',DPA:'Dewan Pertimbangan Agung',DPAS:'Dewan Pertimbangan Agung Sementara',DPD:'Dewan Perwakilan Daerah',DPR:'Dewan Perwakilan Rakyat',DPRD:'Dewan Perwakilan Rakyat Daerah',HAM:'Hak Asasi Manusia',HOTS:'soal yang menuntut penalaran, dari Higher Order Thinking Skills',KMB:'Konferensi Meja Bundar',KPK:'Komisi Pemberantasan Korupsi',KTP:'Kartu Tanda Penduduk',KUP:'Ketentuan Umum dan Tata Cara Perpajakan',KY:'Komisi Yudisial',MA:'Mahkamah Agung',MK:'Mahkamah Konstitusi',MPR:'Majelis Permusyawaratan Rakyat',MPRS:'Majelis Permusyawaratan Rakyat Sementara',MenPANRB:'Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi',NICA:'Netherlands Indies Civil Administration, pemerintahan sipil Belanda',NKRI:'Negara Kesatuan Republik Indonesia',PBB:'Perserikatan Bangsa-Bangsa',PDRI:'Pemerintah Darurat Republik Indonesia',PETA:'Pembela Tanah Air',PNI:'Partai Nasional Indonesia',PP:'Peraturan Pemerintah',PPKI:'Panitia Persiapan Kemerdekaan Indonesia',Pepera:'Penentuan Pendapat Rakyat',Perda:'Peraturan Daerah',Perppu:'Peraturan Pemerintah Pengganti Undang-Undang',Perpres:'Peraturan Presiden',RI:'Republik Indonesia',RIS:'Republik Indonesia Serikat',RT:'Rukun Tetangga',RUU:'Rancangan Undang-Undang',SKD:'Seleksi Kompetensi Dasar',STOVIA:'sekolah dokter bumiputra di Batavia',Supersemar:'Surat Perintah 11 Maret 1966',TIK:'Teknologi Informasi dan Komunikasi',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi',TNI:'Tentara Nasional Indonesia',Trikora:'Tri Komando Rakyat',TWK:'Tes Wawasan Kebangsaan',TZMKO:'Teritoriale Zeeën en Maritieme Kringen Ordonnantie, aturan laut Hindia Belanda 1939',UNCLOS:'Konvensi Perserikatan Bangsa-Bangsa tentang Hukum Laut',USS:'United States Ship, sebutan kapal Angkatan Laut Amerika Serikat',UU:'Undang-Undang',UUD:'Undang-Undang Dasar',UUDS:'Undang-Undang Dasar Sementara'};
+const ABK = new Set(['RI','UU','UUD','TNI','KTP','RT','SKD','TWK','TIU','TKP']); /* umum: cukup diketuk */
+const ABR = new RegExp('(?<![\\w/-])(' + Object.keys(AB).sort((a, b) => b.length - a.length).join('|') + ')(?![\\w-])', 'g');
+function singkatan(root, tulis) {
+  const teks = root.textContent.toLowerCase(), seen = new Set(), tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: t => t.parentElement.closest('button,a,summary,th,h2,h3,h4,svg,.quiz,.tag,.abbr') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}), L = [];
+  while (tw.nextNode()) L.push(tw.currentNode);
+  for (const t of L) {
+    const v = t.nodeValue; ABR.lastIndex = 0; let m, i = 0, f = null;
+    while ((m = ABR.exec(v))) { const k = m[1]; if (seen.has(k)) continue; seen.add(k); f ||= document.createDocumentFragment(); f.append(v.slice(i, m.index)); i = m.index + k.length;
+      const s = document.createElement('span'); s.setAttribute('role', 'button'); s.tabIndex = 0; s.className = 'abbr'; s.textContent = k; s.setAttribute('aria-label', k + ', kepanjangan ' + AB[k]); f.append(s);
+      if (tulis && !ABK.has(k) && !teks.includes(AB[k].toLowerCase())) { const x = document.createElement('span'); x.className = 'abx'; x.textContent = ' (' + AB[k] + ')'; f.append(x); } }
+    if (f) { f.append(v.slice(i)); t.replaceWith(f); }
+  }
+}
+document.addEventListener('click', e => { const b = e.target.closest('.abbr'); if (b) toast(b.textContent + ': ' + AB[b.textContent]); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('abbr')) { e.preventDefault(); e.target.click(); } });
+
 /* ---------- materi ---------- */
 let matOpen = null;
 const secById = id => { for (const c of C.materi) { const x = c.s.find(s => s.id === id); if (x) return {c, s: x}; } return null; };
@@ -972,6 +1036,8 @@ function renderMateri() {
     ${ch.s.map(x => `<section class="msec blocks" id="s-${x.id}"><h2>${esc(x.h)}</h2>${blocksHTML(x.b)}</section>`).join('')}
     <div class="acts2"><label class="chk" style="border:0"><input type="checkbox" id="mat-read" ${S.checks.v['m-' + ch.id] ? 'checked' : ''}><span>Tandai bab ini sudah dibaca</span></label></div>
     ${ch.cards.length ? `<p class="sm mu">Kartu latihan terkait: ${ch.cards.map(id => cardById(id)).filter(Boolean).map(c => `<a href="#belajar" data-card="${c.id}">${esc(c.title)}</a>`).join(', ')}</p>` : ''}</div>`;
+  for (const x of $('mat-body').querySelectorAll('.msec')) singkatan(x, !x.querySelector('.story'));
+  $('mat-body').querySelector('.unit').addEventListener('click', storyClick);
   $('mat-read').onchange = e => { if (e.target.checked) S.checks.v['m-' + ch.id] = 1; else delete S.checks.v['m-' + ch.id]; save('checks'); renderMateri(); };
 }
 $('mat-toc').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; matOpen = b.dataset.ch; renderMateri(); $('mat-body').scrollIntoView(); };
@@ -1004,6 +1070,7 @@ function renderCard() {
       <div class="acts2"><button class="btn pri" id="c-next">Kartu berikutnya</button><button class="btn" id="c-baca">Baca materi lagi</button></div>`;
   }
   $('unit').innerHTML = `<div class="sec-h"><span class="tag t-blue">Modul ${mi}: ${esc(m.title)}, Kartu ${ci} dari ${m.cards.length}</span>${st ? `<span class="tag t-green">Selesai ${fd(st.done)}, ${st.score}/${CQ}</span>` : '<span class="tag">sekitar 10 menit</span>'}</div><h2>${esc(c.title)}</h2>${body}`;
+  if (cardStage === 'baca') singkatan($('unit').querySelector('.blocks'), true);
   if (cardStage === 'bahas') $('unit').querySelectorAll('.rv').forEach(box => { const q = cardQs.find(z => z.id === box.dataset.id); markOpts(box, q, key(q), cardAns[q.id]); });
   const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
   on('c-uji', async () => { if (TIUCARD[c.id]) await ensureBank(); cardQs = pickCard(c, CQ).map(q => shuf(q, Date.now().toString(36))); cardStage = 'uji'; cardAns = {}; renderCard(); $('unit').scrollIntoView(); });
